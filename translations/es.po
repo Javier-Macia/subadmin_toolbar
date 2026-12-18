@@ -92,8 +92,8 @@ msgstr "El color principal de la barra al pasar el ratón o enfocar un elemento.
 msgid "Toolbar logo"
 msgstr "Logotipo de la barra"
 
-msgid "Upload a logo to replace the default one. Recommended size: between 24x24 and 48x48 pixels (PNG or SVG with transparent background)."
-msgstr "Sube un logotipo para sustituir el predeterminado. Tamaño recomendado: entre 24x24 y 48x48 píxeles (PNG o SVG con fondo transparente)."
+msgid "Upload a logo to replace the default one. Recommended size: between 24x24 and 48x48 pixels (PNG with transparent background, maximum 512 KB)."
+msgstr "Sube un logotipo para sustituir el predeterminado. Tamaño recomendado: entre 24x24 y 48x48 píxeles (PNG con fondo transparente, máximo 512 KB)."
 
 msgid "Hide the logo"
 msgstr "Ocultar el logotipo"

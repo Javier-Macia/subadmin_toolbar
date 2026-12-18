@@ -92,7 +92,7 @@ class ToolbarBuilder {
       '#theme' => 'subadmin_toolbar',
       '#links' => $links,
       '#widgets' => $widgets,
-      '#toolbar_title' => $title ?? 'Gestión',
+      '#toolbar_title' => $title ?? '',
       '#toolbar_icon_url' => $icon_url,
       '#accent_color' => preg_match('/^#[0-9a-f]{6}$/i', $accent_color) ? $accent_color : self::DEFAULT_ACCENT_COLOR,
       '#toolbar_title_link' => UrlHelper::stripDangerousProtocols((string) $general->get('toolbar_title_link')),
