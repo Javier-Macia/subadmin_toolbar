@@ -2,3 +2,8 @@ access subadmin toolbar:
   title: 'Access the Subadmin Toolbar'
   description: 'Allow users to view the subadmin toolbar and its configured links.'
   restrict access: true
+
+administer subadmin toolbar:
+  title: 'Administer the Subadmin Toolbar'
+  description: 'Change the links, widgets and appearance of the toolbar. Widgets run block plugins for every user who sees the toolbar.'
+  restrict access: true
