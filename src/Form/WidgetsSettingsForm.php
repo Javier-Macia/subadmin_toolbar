@@ -74,7 +74,7 @@ class WidgetsSettingsForm extends ToolbarFormBase {
       $form_state->set('widgets', $widgets);
     }
 
-    // Detectar si un selector de bloque (plugin_id) cambió vía AJAX.
+    // Detect an AJAX change of the block selector (plugin_id).
     $triggering_element = $form_state->getTriggeringElement();
     $triggering_parents = $triggering_element['#parents'] ?? [];
     if (count($triggering_parents) === 4 && $triggering_parents[0] === 'widgets_wrapper' && $triggering_parents[1] === 'widgets' && $triggering_parents[3] === 'plugin_id') {
@@ -141,7 +141,7 @@ class WidgetsSettingsForm extends ToolbarFormBase {
 
     foreach ($widgets as $index => $item) {
       if (empty($item['id'])) {
-        $item['id'] = 'widget_' . uniqid();
+        $item['id'] = 'widget_' . bin2hex(random_bytes(8));
       }
 
       $plugin_id = $item['plugin_id'] ?? '';
@@ -343,12 +343,12 @@ class WidgetsSettingsForm extends ToolbarFormBase {
       $existing_plugin_id = $existing_item['plugin_id'] ?? '';
       $settings = $existing_item['settings'] ?? [];
 
-      // Si el plugin cambió, resetear opciones anteriores.
+      // A different plugin starts without the previous plugin's settings.
       if ($plugin_id !== $existing_plugin_id) {
         $settings = [];
       }
 
-      // Si hay un plugin seleccionado, procesar su blockSubmit y configuraciones.
+      // Only the block's own subform is stored; raw input is never trusted.
       if (!empty($plugin_id) && $this->blockManager->hasDefinition($plugin_id)) {
         try {
           $plugin = $this->blockManager->createInstance($plugin_id, $settings);
@@ -362,11 +362,6 @@ class WidgetsSettingsForm extends ToolbarFormBase {
             $raw_values = $subform_state->getValues();
             unset($raw_values['form_build_id'], $raw_values['form_token'], $raw_values['form_id'], $raw_values['actions']);
             $settings = array_merge($settings, $raw_values, $plugin_config);
-          }
-          elseif (isset($row['configuration']['block_settings']) && is_array($row['configuration']['block_settings'])) {
-            $raw_values = $row['configuration']['block_settings'];
-            unset($raw_values['form_build_id'], $raw_values['form_token'], $raw_values['form_id'], $raw_values['actions']);
-            $settings = array_merge($settings, $raw_values);
           }
         }
         catch (\Throwable $e) {
@@ -406,7 +401,7 @@ class WidgetsSettingsForm extends ToolbarFormBase {
     $triggering_element = $form_state->getTriggeringElement();
     $button_name = $triggering_element['#name'] ?? '';
 
-    // Validar plugin obligatorio y llamadas de validación de bloque solo al guardar.
+    // Block validation only runs when saving, not on add/remove AJAX actions.
     if ($button_name !== 'op') {
       return;
     }
@@ -442,6 +437,10 @@ class WidgetsSettingsForm extends ToolbarFormBase {
               '@plugin' => $plugin_id,
               '@message' => $e->getMessage(),
             ]);
+            $form_state->setErrorByName(
+              "widgets_wrapper][widgets][$index][plugin_id",
+              $this->t('The settings of this block could not be validated. Check the log for details.')
+            );
           }
         }
       }
@@ -454,7 +453,7 @@ class WidgetsSettingsForm extends ToolbarFormBase {
   public function addWidgetSubmit(array &$form, FormStateInterface $form_state): void {
     $widgets = $this->updateWidgetsFromSubmittedValues($form_state, $form);
     $widgets[] = [
-      'id' => 'widget_' . uniqid(),
+      'id' => 'widget_' . bin2hex(random_bytes(8)),
       'plugin_id' => '',
       'label' => '',
       'label_display' => FALSE,

@@ -1,0 +1,124 @@
+/* Subadmin Toolbar Builder - Integrated directly with Drupal UI & Gin theme (Light/Dark) */
+
+.subadmin-admin-header,
+.subadmin-visual-builder-container {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Header bar adapts to current theme background and text */
+.subadmin-admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--color-bg, #ffffff);
+  color: var(--color-text, #0f172a);
+  border: 1px solid var(--color-border, #cbd5e1);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.subadmin-admin-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.subadmin-view-switcher {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--color-bg-app, #f1f5f9);
+  padding: 0.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border, #cbd5e1);
+}
+
+.subadmin-btn-toggle {
+  border: none;
+  background: transparent;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-muted, #475569);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.subadmin-btn-toggle.active {
+  background: var(--color-bg, #ffffff);
+  color: #2563eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Visual Builder Main Grid - Inherits global background variables */
+.subadmin-visual-builder-container {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(280px, 1fr);
+  gap: 1.25rem;
+  min-height: 480px;
+  background-color: var(--color-bg-app, #f8fafc);
+  border: 1px solid var(--color-border, #cbd5e1);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+@media (max-width: 900px) {
+  .subadmin-visual-builder-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sidebar & Editor Panels */
+.subadmin-builder-preview,
+.subadmin-builder-editor {
+  background-color: var(--color-bg, #ffffff);
+  border: 1px solid var(--color-border, #cbd5e1);
+  border-radius: 10px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The editor stays in view while a long tree is scrolled. */
+.subadmin-builder-editor {
+  position: sticky;
+  top: calc(var(--drupal-displace-offset-top, 0px) + 1rem);
+  align-self: start;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+.subadmin-visual-builder-container [hidden] {
+  display: none !important;
+}
+
+.subadmin-preview-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted, #475569);
+  margin-bottom: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.subadmin-count {
+  font-weight: 400;
+  opacity: 0.8;
+}

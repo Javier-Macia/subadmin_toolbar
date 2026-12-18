@@ -1,0 +1,123 @@
+#widgets-wrapper table select[name$="[plugin_id]"],
+#widgets-wrapper table input[type="text"] {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Classic links table: the title field doesn't need the whole row. */
+#links-wrapper table input[name$="[title]"] {
+  max-width: 28rem;
+}
+
+.subadmin-btn-add-item,
+.subadmin-btn-add-separator {
+  white-space: nowrap;
+  hyphens: none;
+}
+
+.subadmin-preview-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.subadmin-btn-add-separator {
+  background: transparent;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.subadmin-btn-add-separator:hover {
+  background: rgba(37, 99, 235, 0.08);
+}
+
+/* A separator is told apart by its mark and its muted title. */
+.subadmin-item-mark,
+.subadmin-separator-mark {
+  flex: none;
+  margin-inline-end: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+
+.subadmin-drag-item.is-separator>.subadmin-drag-item-header .subadmin-item-title-text {
+  opacity: 0.8;
+}
+
+html[data-gin-color-scheme="dark"] .subadmin-tree-hint,
+html[data-gin-color-scheme="dark"] .subadmin-field-help,
+html[data-gin-color-scheme="dark"] .subadmin-preview-title,
+html[data-gin-color-scheme="dark"] .subadmin-drag-handle,
+html[data-gin-color-scheme="dark"] .subadmin-editor-empty,
+html[data-gin-color-scheme="dark"] .subadmin-icon-btn,
+body.gin--dark-mode .subadmin-tree-hint,
+body.gin--dark-mode .subadmin-field-help,
+body.gin--dark-mode .subadmin-preview-title,
+body.gin--dark-mode .subadmin-drag-handle,
+body.gin--dark-mode .subadmin-editor-empty,
+body.gin--dark-mode .subadmin-icon-btn,
+[data-theme="dark"] .subadmin-tree-hint,
+[data-theme="dark"] .subadmin-field-help,
+[data-theme="dark"] .subadmin-preview-title,
+[data-theme="dark"] .subadmin-drag-handle,
+[data-theme="dark"] .subadmin-editor-empty,
+[data-theme="dark"] .subadmin-icon-btn {
+  color: #cbd5e1 !important;
+}
+
+/* Live preview of the appearance options (general settings form) */
+.subadmin-toolbar-preview-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.sat-preview {
+  --sat-preview-bg: #ffffff;
+  --sat-preview-text: #000000;
+  --sat-preview-hover-bg: #eef1f5;
+  --sat-preview-submenu-bg: #ffffff;
+  --sat-preview-border: #e6e6e6;
+  padding-bottom: 0.5rem;
+  font-family: var(--sat-preview-font, inherit);
+  font-size: var(--sat-preview-font-size, 14px);
+  font-weight: var(--sat-preview-font-weight, 500);
+  letter-spacing: var(--sat-preview-letter-spacing, 0);
+}
+
+.sat-preview[data-preview-mode="dark"] {
+  --sat-preview-bg: #111111;
+  --sat-preview-text: #ffffff;
+  --sat-preview-hover-bg: #222222;
+  --sat-preview-submenu-bg: #111111;
+  --sat-preview-border: #333333;
+}
+
+.sat-preview__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: var(--sat-preview-height, 56px);
+  padding: 0 0.75rem;
+  box-sizing: border-box;
+  background-color: var(--sat-preview-bg);
+  color: var(--sat-preview-text);
+  box-shadow: var(--sat-preview-shadow, 0 4px 8px -3px rgba(0, 0, 0, 0.45));
+}

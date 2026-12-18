@@ -1,0 +1,94 @@
+@media (min-width: 769px) {
+
+    /* A fixed navigation without an explicit edge would follow the padding of the body. */
+    body:has(#subadmin-toolbar[data-position="left"]:not(.is-narrow)) aside.admin-toolbar {
+        left: 0;
+    }
+
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) {
+        bottom: 0;
+        width: var(--subadmin-toolbar-sidebar-width, 260px);
+        height: auto;
+        display: block;
+        border-bottom: none;
+    }
+
+    #subadmin-toolbar[data-position="left"]:not(.is-narrow) {
+        right: auto;
+        border-right: 1px solid var(--subadmin-toolbar-border);
+    }
+
+    #subadmin-toolbar[data-position="right"]:not(.is-narrow) {
+        left: auto;
+        border-left: 1px solid var(--subadmin-toolbar-border);
+    }
+
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0;
+    }
+
+    /* Collapse button: neutral, pinned at the bottom of the sidebar, 44 px target. */
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-collapse-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        gap: 12px;
+        min-width: 44px;
+        height: 44px;
+        align-self: stretch;
+        justify-content: flex-start;
+        margin: 8px 10px;
+        padding: 0 10px;
+        border: none;
+        border-radius: var(--subadmin-toolbar-radius, 8px);
+        background: transparent;
+        color: var(--subadmin-toolbar-text);
+        font: inherit;
+        font-size: var(--subadmin-toolbar-font-size, 14px);
+        font-weight: var(--subadmin-toolbar-font-weight, 500);
+        text-align: start;
+        cursor: pointer;
+    }
+
+    /* Expanded sidebar: the label shows next to the icon. */
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-collapse-toggle .subadmin-toolbar-collapse-label {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        clip-path: none;
+        white-space: nowrap;
+    }
+
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-collapse-toggle:hover {
+        background-color: var(--subadmin-toolbar-hover-bg);
+    }
+
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-collapse-toggle:focus-visible {
+        outline: 2px solid var(--subadmin-toolbar-accent);
+        outline-offset: -2px;
+    }
+
+    /* The glyph points toward the direction the button moves the sidebar; state rules only change the variable. */
+    #subadmin-toolbar {
+        --subadmin-toolbar-chevron: "chevron_left";
+    }
+
+    #subadmin-toolbar[data-position="right"] {
+        --subadmin-toolbar-chevron: "chevron_right";
+    }
+
+    #subadmin-toolbar .subadmin-toolbar-collapse-toggle::before {
+        content: var(--subadmin-toolbar-chevron);
+        font-family: "Material Symbols Outlined";
+        font-size: 24px;
+        font-style: normal;
+        font-weight: normal;
+        line-height: 1;
+        font-feature-settings: "liga";
+    }
+}

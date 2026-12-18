@@ -1,0 +1,58 @@
+#subadmin-toolbar.is-narrow .subadmin-toolbar-subitem.is-linked.is-expanded>.subadmin-toolbar-split .subadmin-toolbar-caret {
+    transform: rotate(90deg);
+}
+
+#subadmin-toolbar.is-narrow .has-submenu.is-linked>.subadmin-toolbar-submenu {
+    flex: 0 0 100%;
+}
+
+/* --- Refinado del botón dividido --- */
+
+/* Escritorio: el botón es una píldora ligeramente hundida, no un bloque de altura completa. */
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-item.is-linked>.subadmin-toolbar-split {
+    align-self: center;
+    height: 32px;
+    width: 30px;
+    margin-right: 8px;
+    border-radius: var(--subadmin-toolbar-radius, 8px);
+}
+
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-item.is-linked>.subadmin-toolbar-split::before {
+    display: none;
+}
+
+/* Al abrir, el botón queda marcado, no solo el caret. */
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-item.is-linked.is-open>.subadmin-toolbar-split,
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-item.is-linked:hover>.subadmin-toolbar-split {
+    background-color: var(--subadmin-toolbar-hover-bg);
+}
+
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-item.is-linked:hover>.subadmin-toolbar-split .subadmin-toolbar-caret,
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-item.is-linked.is-open>.subadmin-toolbar-split .subadmin-toolbar-caret {
+    opacity: 1;
+}
+
+/* Móvil: la zona del botón se ve siempre como zona aparte, con un fondo suave. */
+#subadmin-toolbar.is-narrow .has-submenu.is-linked>.subadmin-toolbar-split {
+    background-color: color-mix(in srgb, var(--subadmin-toolbar-hover-bg) 55%, transparent);
+}
+
+#subadmin-toolbar.is-narrow .has-submenu.is-linked>.subadmin-toolbar-split .subadmin-toolbar-caret {
+    opacity: 1;
+}
+
+#subadmin-toolbar.is-narrow .has-submenu.is-linked>.subadmin-toolbar-split::before {
+    top: 0;
+    bottom: 0;
+}
+
+#subadmin-toolbar .subadmin-toolbar-split:active {
+    background-color: var(--subadmin-toolbar-hover-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #subadmin-toolbar .subadmin-toolbar-split,
+    #subadmin-toolbar .subadmin-toolbar-split .subadmin-toolbar-caret {
+        transition: none;
+    }
+}

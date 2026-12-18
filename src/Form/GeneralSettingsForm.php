@@ -66,7 +66,7 @@ class GeneralSettingsForm extends ToolbarFormBase {
       '#type' => 'textfield',
       '#title' => $this->t('Toolbar Brand Title'),
       '#description' => $this->t('The main title of the toolbar on the left. Leave empty to hide the text.'),
-      '#default_value' => $config->get('toolbar_title') ?? 'Gestión',
+      '#default_value' => $config->get('toolbar_title') ?? '',
     ];
 
     $form['accent_color'] = [
@@ -79,10 +79,11 @@ class GeneralSettingsForm extends ToolbarFormBase {
     $form['toolbar_icon'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('Toolbar logo'),
-      '#description' => $this->t('Upload a logo to replace the default one. Recommended size: between 24x24 and 48x48 pixels (PNG or SVG with transparent background).'),
+      '#description' => $this->t('Upload a logo to replace the default one. Recommended size: between 24x24 and 48x48 pixels (PNG with transparent background, maximum 512 KB).'),
       '#upload_location' => 'public://subadmin_toolbar_icons/',
       '#upload_validators' => [
-        'FileExtension' => ['extensions' => 'png gif jpg jpeg svg'],
+        'FileExtension' => ['extensions' => 'png gif jpg jpeg webp'],
+        'FileSizeLimit' => ['fileLimit' => 512 * 1024],
       ],
       '#default_value' => $config->get('toolbar_icon') ? [$config->get('toolbar_icon')] : [],
     ];
@@ -437,6 +438,11 @@ class GeneralSettingsForm extends ToolbarFormBase {
       $file_storage = $this->entityTypeManager->getStorage('file');
       if ($old_fid && ($old_file = $file_storage->load($old_fid))) {
         $this->fileUsage->delete($old_file, 'subadmin_toolbar', 'config', $old_fid);
+        // Without usages left, cron removes the temporary file.
+        if (!$this->fileUsage->listUsage($old_file)) {
+          $old_file->setTemporary();
+          $old_file->save();
+        }
       }
       if ($new_fid && ($new_file = $file_storage->load($new_fid))) {
         $new_file->setPermanent();

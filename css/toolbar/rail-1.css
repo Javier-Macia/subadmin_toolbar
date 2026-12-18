@@ -1,0 +1,82 @@
+@media (min-width: 769px) {
+
+    /* Widgets stay at the bottom of the sidebar. */
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-widgets {
+        flex: 0 0 auto;
+        flex-wrap: wrap;
+        height: auto;
+        min-height: 54px;
+        margin: 0;
+        padding: 12px 16px;
+        width: 100%;
+        box-sizing: border-box;
+        gap: 8px 12px;
+        border-top: 1px solid var(--subadmin-toolbar-border);
+    }
+
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-widget {
+        height: auto;
+    }
+
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) :is(.theme-dropdown-menu, .sat-theme-user-dropdown) {
+        bottom: calc(100% + 8px);
+        top: auto;
+        margin-top: 0;
+        margin-bottom: 4px;
+    }
+
+    /* A panel at the sidebar's near edge opens toward the page. */
+    #subadmin-toolbar[data-position="left"]:not(.is-narrow) .sat-theme-user-dropdown {
+        left: 0;
+        right: auto;
+    }
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow)[data-position] {
+        width: var(--subadmin-toolbar-rail-width, 64px);
+    }
+
+    /* Brand: only the logo shows, the title stays readable by assistive tech. */
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-brand {
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        padding: 8px 0;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-logo {
+        margin: 0;
+    }
+
+        /* Rail: titles, labels and widget texts are hidden visually and stay readable by assistive tech. */
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-title,
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-item>.subadmin-toolbar-link>.subadmin-toolbar-text,
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-collapse-toggle .subadmin-toolbar-collapse-label,
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-widget :is(.theme-toggle-text, .sat-theme-user-name, .sat-theme-user-email) {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-collapse-toggle {
+        align-self: center;
+        justify-content: center;
+        width: 44px;
+        min-width: 0;
+        margin-inline: 0;
+        padding: 0;
+    }
+
+        html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar[data-position="left"]:not(.is-narrow),
+    html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-position="left"][data-sidebar-collapsed="true"]:not(.is-narrow) {
+        --subadmin-toolbar-chevron: "chevron_right";
+    }
+
+    html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar[data-position="right"]:not(.is-narrow),
+    html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-position="right"][data-sidebar-collapsed="true"]:not(.is-narrow) {
+        --subadmin-toolbar-chevron: "chevron_left";
+    }
+}

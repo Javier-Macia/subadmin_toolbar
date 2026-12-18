@@ -56,3 +56,17 @@ function _subadmin_toolbar_add_missing_appearance(): void {
   $appearance = is_array($appearance) ? $appearance : [];
   $config->set('appearance', $appearance + Appearance::defaults())->save();
 }
+
+/**
+ * Grants the new administration permission to the roles that could configure.
+ *
+ * The routes required "administer site configuration" before; those roles
+ * keep their access.
+ */
+function subadmin_toolbar_update_10006(): void {
+  foreach (\Drupal::entityTypeManager()->getStorage('user_role')->loadMultiple() as $role) {
+    if (!$role->isAdmin() && $role->hasPermission('administer site configuration')) {
+      $role->grantPermission('administer subadmin toolbar')->save();
+    }
+  }
+}

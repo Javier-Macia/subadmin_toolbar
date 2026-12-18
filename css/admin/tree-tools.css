@@ -1,0 +1,117 @@
+.subadmin-btn-add-item {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.subadmin-btn-add-item:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.subadmin-tree-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.subadmin-tree-filter {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.85rem;
+  border: 1px solid var(--color-border, #cbd5e1);
+  border-radius: 6px;
+  background: var(--color-bg, #ffffff);
+  color: var(--color-text, #0f172a);
+}
+
+.subadmin-tree-hint {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted, #475569);
+}
+
+.is-filtering .subadmin-tree-hint {
+  visibility: hidden;
+}
+
+/* Scrollable tree: stays usable with hundreds of links. */
+.subadmin-tree-scroll {
+  position: relative;
+  max-height: min(70vh, 720px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 4px 2px 0;
+}
+
+.subadmin-drag-list,
+.subadmin-drag-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.subadmin-drag-list {
+  min-height: 48px;
+}
+
+/* One indentation level is exactly --subadmin-indent (the script reads it). */
+.subadmin-visual-builder-container {
+  --subadmin-indent: 24px;
+}
+
+.subadmin-drag-sublist {
+  margin-left: calc(var(--subadmin-indent) / 2 - 1px);
+  padding-left: calc(var(--subadmin-indent) / 2);
+  border-left: 1px solid var(--color-border, #cbd5e1);
+}
+
+.subadmin-drag-item {
+  margin: 0;
+  padding: 0;
+  color: var(--color-text, #0f172a);
+}
+
+.subadmin-drag-item-header {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  margin: 2px 0;
+  padding: 0 0.4rem 0 0.2rem;
+  background-color: var(--color-bg-app, #f1f5f9);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  box-sizing: border-box;
+  font-size: 0.88rem;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.subadmin-drag-item-header:hover {
+  border-color: var(--color-border, #cbd5e1);
+}
+
+.subadmin-drag-item.is-active > .subadmin-drag-item-header {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+
+.subadmin-drag-item.disabled-item > .subadmin-drag-item-header {
+  opacity: 0.7;
+}
+
+.subadmin-drag-item.is-collapsed > .subadmin-drag-sublist {
+  display: none;
+}

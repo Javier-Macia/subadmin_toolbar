@@ -4,7 +4,7 @@ subadmin_toolbar.settings:
     _form: '\Drupal\subadmin_toolbar\Form\GeneralSettingsForm'
     _title: 'Subadmin Toolbar: General settings'
   requirements:
-    _permission: 'administer site configuration'
+    _permission: 'administer subadmin toolbar'
 
 subadmin_toolbar.links_settings:
   path: '/admin/config/user-interface/subadmin-toolbar/links'
@@ -12,7 +12,7 @@ subadmin_toolbar.links_settings:
     _form: '\Drupal\subadmin_toolbar\Form\SettingsForm'
     _title: 'Subadmin Toolbar: Menu links'
   requirements:
-    _permission: 'administer site configuration'
+    _permission: 'administer subadmin toolbar'
 
 subadmin_toolbar.widgets_settings:
   path: '/admin/config/user-interface/subadmin-toolbar/widgets'
@@ -20,4 +20,4 @@ subadmin_toolbar.widgets_settings:
     _form: '\Drupal\subadmin_toolbar\Form\WidgetsSettingsForm'
     _title: 'Subadmin Toolbar: Widgets'
   requirements:
-    _permission: 'administer site configuration'
+    _permission: 'administer subadmin toolbar'
