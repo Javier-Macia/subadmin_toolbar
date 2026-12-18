@@ -318,7 +318,7 @@ class SettingsForm extends ToolbarFormBase {
    * Generates an ID for a new link.
    */
   protected function generateId(): string {
-    return 'link_' . uniqid();
+    return 'link_' . bin2hex(random_bytes(8));
   }
 
   /**
