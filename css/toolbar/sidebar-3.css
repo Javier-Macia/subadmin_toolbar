@@ -1,0 +1,80 @@
+@media (min-width: 769px) {
+
+    /* Submenus open as an accordion under their parent. */
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-submenu,
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-subitem>.subadmin-toolbar-submenu {
+        display: none !important;
+        position: static;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: transparent;
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-submenu::before {
+        display: none;
+    }
+
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-item.is-expanded>.subadmin-toolbar-submenu,
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-subitem.is-expanded>.subadmin-toolbar-submenu {
+        display: block !important;
+    }
+
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-item.is-expanded>.subadmin-toolbar-link,
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-subitem.is-expanded>.subadmin-toolbar-sublink {
+        background-color: var(--subadmin-toolbar-hover-bg);
+    }
+
+    /* The caret sits at the end of the row and turns only when the item is expanded. */
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-caret {
+        margin-inline: auto 0;
+        flex-shrink: 0;
+    }
+
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-item.has-submenu>.subadmin-toolbar-link .subadmin-toolbar-caret,
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-item.is-linked:hover:not(.is-expanded)>.subadmin-toolbar-split .subadmin-toolbar-caret {
+        transform: none;
+    }
+
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-item.has-submenu.is-expanded>.subadmin-toolbar-link .subadmin-toolbar-caret,
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-item.is-linked.is-expanded>.subadmin-toolbar-split .subadmin-toolbar-caret {
+        transform: rotate(180deg);
+    }
+
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-subitem.is-expanded>.subadmin-toolbar-sublink .subadmin-toolbar-caret,
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-subitem.is-linked.is-expanded>.subadmin-toolbar-split .subadmin-toolbar-caret {
+        transform: rotate(90deg);
+    }
+
+    /* Hover does not open anything here, so the plus/minus glyph follows the expanded state only. */
+    #subadmin-toolbar[data-indicator="plus_minus"]:is([data-position="left"], [data-position="right"]):not(.is-narrow) .has-submenu:hover:not(.is-expanded)>a .subadmin-toolbar-caret::before,
+    #subadmin-toolbar[data-indicator="plus_minus"]:is([data-position="left"], [data-position="right"]):not(.is-narrow) .has-submenu:hover:not(.is-expanded)>.subadmin-toolbar-split .subadmin-toolbar-caret::before {
+        content: "add";
+    }
+
+    /* Split button: the link takes the row, the button sits at its end. */
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .has-submenu.is-linked>.subadmin-toolbar-link,
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .has-submenu.is-linked>.subadmin-toolbar-sublink {
+        flex: 1 1 0;
+        width: auto;
+    }
+
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .has-submenu.is-linked>.subadmin-toolbar-submenu {
+        flex: 0 0 100%;
+    }
+
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) .subadmin-toolbar-item.is-linked>.subadmin-toolbar-split {
+        align-self: center;
+        margin-inline: 0 12px;
+    }
+}

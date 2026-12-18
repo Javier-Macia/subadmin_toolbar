@@ -1,0 +1,28 @@
+#subadmin-toolbar:not(.is-narrow) :is(.subadmin-toolbar-more .subadmin-toolbar-subitem.has-submenu > .subadmin-toolbar-sublink[data-tooltip]:not([data-tip-side="right"]), .subadmin-toolbar-subitem.has-submenu > .subadmin-toolbar-sublink[data-tooltip][data-tip-side="left"])::after {
+    inset-inline-start: auto;
+    inset-inline-end: calc(100% + var(--subadmin-toolbar-tip-offset, var(--subadmin-toolbar-tip-menu-width)) + var(--subadmin-toolbar-tip-gap));
+}
+
+#subadmin-toolbar:not(.is-narrow) :is(.subadmin-toolbar-more .subadmin-toolbar-subitem.has-submenu > .subadmin-toolbar-sublink[data-tooltip]:not([data-tip-side="right"]), .subadmin-toolbar-subitem.has-submenu > .subadmin-toolbar-sublink[data-tooltip][data-tip-side="left"])::before {
+    inset-inline-start: auto;
+    inset-inline-end: calc(100% + var(--subadmin-toolbar-tip-offset, var(--subadmin-toolbar-tip-menu-width)) + var(--subadmin-toolbar-tip-gap) - var(--subadmin-toolbar-tip-arrow-w) + 1px);
+}
+
+/* Narrow screen: the description is plain text under the link name. */
+#subadmin-toolbar.is-narrow :is(.subadmin-toolbar-link, .subadmin-toolbar-sublink)[data-tooltip] {
+    flex-wrap: wrap;
+}
+
+#subadmin-toolbar.is-narrow :is(.subadmin-toolbar-link, .subadmin-toolbar-sublink)[data-tooltip]::after {
+    content: attr(data-tooltip);
+    display: block;
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    padding-block-start: 0.25rem;
+    padding-inline-start: calc(var(--subadmin-toolbar-icon-size, 22px) + 0.75rem);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.35;
+    opacity: 0.7;
+    white-space: normal;
+}

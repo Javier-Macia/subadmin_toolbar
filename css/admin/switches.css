@@ -1,0 +1,119 @@
+.subadmin-toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.subadmin-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #94a3b8;
+  transition: 0.2s;
+  border-radius: 16px;
+}
+
+.subadmin-slider:before {
+  position: absolute;
+  content: "";
+  height: 12px;
+  width: 12px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  transition: 0.2s;
+  border-radius: 50%;
+}
+
+input:checked + .subadmin-slider {
+  background-color: #2563eb;
+}
+
+input:checked + .subadmin-slider:before {
+  transform: translateX(14px);
+}
+
+input:focus-visible + .subadmin-slider {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Dragging: the source dims, a ghost follows the pointer and a line shows
+   where (and at which level) the item will land. */
+.subadmin-drag-item.dragging {
+  opacity: 0.35;
+}
+
+.subadmin-is-dragging,
+.subadmin-is-dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+.subadmin-drag-ghost {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  background: var(--color-bg, #ffffff);
+  border: 1px solid #2563eb;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+  transform: rotate(-0.6deg);
+  opacity: 0.95;
+}
+
+.subadmin-drag-ghost .subadmin-item-actions,
+.subadmin-drag-ghost .subadmin-btn-collapse {
+  display: none;
+}
+
+.subadmin-drop-indicator {
+  position: absolute;
+  height: 3px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: #2563eb;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.subadmin-drop-indicator::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+/* Filtering: show matches with their ancestors, reordering is paused. */
+.is-filtering .subadmin-drag-item.is-filtered-out {
+  display: none;
+}
+
+.is-filtering .subadmin-drag-item.is-collapsed > .subadmin-drag-sublist {
+  display: block;
+}
+
+.is-filtering .subadmin-drag-handle {
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.is-filtering .subadmin-drag-item.is-match > .subadmin-drag-item-header {
+  background-color: rgba(37, 99, 235, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subadmin-drag-item-header,
+  .subadmin-btn-collapse .material-symbols-outlined,
+  .subadmin-slider,
+  .subadmin-slider:before {
+    transition: none;
+  }
+
+  .subadmin-drag-ghost {
+    transform: none;
+  }
+}

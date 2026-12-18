@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Appearance options (data attributes set from the general settings)
+   ========================================================================== */
+
+/* Horizontal padding of the top-level items. It has more weight than the
+   base rule and less than the linked-parent rule, which keeps its own
+   right padding next to the split button. */
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-link {
+    padding-left: var(--subadmin-toolbar-item-padding, 16px);
+    padding-right: var(--subadmin-toolbar-item-padding, 16px);
+}
+
+/* Icons inside submenus can be hidden. */
+#subadmin-toolbar[data-submenu-icons="hidden"] .subadmin-toolbar-submenu .subadmin-toolbar-icon {
+    display: none;
+}
+
+/* Parent indicator: plus_minus swaps the glyph and keeps it still. */
+#subadmin-toolbar[data-indicator="plus_minus"] .subadmin-toolbar-caret {
+    font-size: 0 !important;
+    transform: none !important;
+}
+
+#subadmin-toolbar[data-indicator="plus_minus"] .subadmin-toolbar-caret::before {
+    content: "add";
+    font-size: 18px;
+}
+
+#subadmin-toolbar[data-indicator="plus_minus"]:not(.is-narrow) .has-submenu:hover>a .subadmin-toolbar-caret::before,
+#subadmin-toolbar[data-indicator="plus_minus"]:not(.is-narrow) .has-submenu:hover>.subadmin-toolbar-split .subadmin-toolbar-caret::before,
+#subadmin-toolbar[data-indicator="plus_minus"] .has-submenu.is-open>a .subadmin-toolbar-caret::before,
+#subadmin-toolbar[data-indicator="plus_minus"] .has-submenu.is-open>.subadmin-toolbar-split .subadmin-toolbar-caret::before,
+#subadmin-toolbar[data-indicator="plus_minus"] .has-submenu.is-expanded>a .subadmin-toolbar-caret::before,
+#subadmin-toolbar[data-indicator="plus_minus"] .has-submenu.is-expanded>.subadmin-toolbar-split .subadmin-toolbar-caret::before {
+    content: "remove";
+}
+
+#subadmin-toolbar[data-indicator="plus_minus"].is-narrow .has-submenu.is-linked>.subadmin-toolbar-split .subadmin-toolbar-caret::before {
+    font-size: 24px;
+}
+
+/* Parent indicator: none hides the caret. A split button keeps a visible
+   text label so it stays recognizable and usable. */
+#subadmin-toolbar[data-indicator="none"] .subadmin-toolbar-caret {
+    display: none !important;
+}
+
+.subadmin-toolbar-split-label {
+    display: none;
+}
+
+#subadmin-toolbar[data-indicator="none"] .subadmin-toolbar-split-label {
+    display: inline;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: var(--subadmin-toolbar-font-weight);
+    white-space: nowrap;
+}
+
+#subadmin-toolbar[data-indicator="none"]:not(.is-narrow) .subadmin-toolbar-item.is-linked>.subadmin-toolbar-split,
+#subadmin-toolbar[data-indicator="none"]:not(.is-narrow) .subadmin-toolbar-subitem.is-linked>.subadmin-toolbar-split,
+#subadmin-toolbar[data-indicator="none"].is-narrow .has-submenu.is-linked>.subadmin-toolbar-split {
+    width: auto;
+}
+
+/* The collapse button only shows in a wide sidebar. */
+.subadmin-toolbar-collapse-toggle {
+    display: none;
+}
+
+/* The first-letter fallback only shows where the rail needs it. */
+.subadmin-toolbar-initial {
+  display: none;
+}
+
+/* ==========================================================================
+   Sidebar layout (position left or right), expanded, wide screens only.
+   Narrow screens keep the hamburger menu for every position.
+   ========================================================================== */@media (min-width: 769px) {
+
+    /* Content is pushed away from the sidebar; the top bars are not touched. */
+    body:has(#subadmin-toolbar[data-position="left"]:not(.is-narrow)) {
+        padding-left: var(--subadmin-toolbar-pad-left, 0px) !important;
+    }
+
+    body:has(#subadmin-toolbar[data-position="right"]:not(.is-narrow)) {
+        padding-right: var(--subadmin-toolbar-pad-right, 0px) !important;
+    }
+
+    /* Gin's own right-hand sidebar (node edit forms) sits beside the right toolbar instead of under it. */
+    body:has(#subadmin-toolbar[data-position="right"]:not(.is-narrow)) .layout-region-node-secondary {
+        right: var(--subadmin-toolbar-pad-right, 0px) !important;
+    }
+
+    /* The off-canvas dialog places itself from the window edge; it opens beside the right sidebar. */
+    body:has(#subadmin-toolbar[data-position="right"]:not(.is-narrow)) #drupal-off-canvas-wrapper {
+        left: auto !important;
+        right: var(--subadmin-toolbar-pad-right, 0px) !important;
+    }
+
+    /* Gin pads the edit form for its sidebar from 64em; that space adds to the toolbar's. */
+    @media (min-width: 64em) {
+        body.gin--edit-form:has(#subadmin-toolbar[data-position="right"]:not(.is-narrow)) {
+            padding-right: calc(var(--subadmin-toolbar-pad-right, 0px) + var(--gin-sidebar-offset, 0px)) !important;
+        }
+    }
+}

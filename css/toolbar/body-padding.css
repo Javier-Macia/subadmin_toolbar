@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Padding del body
+   ========================================================================== */
+/* Temas no-Gin: compensar espacio superior con el toolbar */
+body:not(.gin--horizontal-toolbar):not(.gin--vertical-toolbar):not(.gin--classic-toolbar):not(.gin--navigation) {
+    padding-top: var(--subadmin-toolbar-offset) !important;
+}
+
+/* Modos sidebar: sin padding-top extra */
+body:has(#subadmin-toolbar[data-layout-mode="gin-nav"]),
+body:has(#subadmin-toolbar[data-layout-mode="nav-sb"]),
+body:has(#subadmin-toolbar[data-layout-mode="drupal-v"]),
+body:has(#subadmin-toolbar[data-layout-mode="gin-v"]) {
+    padding-top: 0 !important;
+}
+
+/* ==========================================================================
+   Toolbar principal
+   ========================================================================== */
+.subadmin-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--subadmin-toolbar-height);
+    background-color: var(--subadmin-toolbar-bg);
+    color: var(--subadmin-toolbar-text);
+    z-index: var(--subadmin-toolbar-z-index);
+    box-shadow: var(--subadmin-toolbar-shadow, 0 4px 8px -3px rgba(0, 0, 0, 0.45));
+    border-bottom: var(--subadmin-toolbar-border-bottom, none);
+    font-family: var(--subadmin-toolbar-font);
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    transition: top .2s ease, left .15s ease, width .15s ease;
+    --subadmin-toolbar-rail-width: 64px;
+    --subadmin-toolbar-sidebar-width: 260px;
+}
+
+.subadmin-toolbar-inner {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    padding: 0 16px;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+/* --- Brand --- */
+.subadmin-toolbar-brand {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+#subadmin-toolbar .subadmin-toolbar-title-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--subadmin-toolbar-text);
+}
+
+.subadmin-toolbar-logo {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 10px;
+}
+
+.subadmin-toolbar-logo svg {
+    width: 24px;
+    height: 24px;
+    color: var(--subadmin-toolbar-accent);
+}
+
+.subadmin-toolbar-title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    color: var(--subadmin-toolbar-text);
+    white-space: nowrap;
+}
