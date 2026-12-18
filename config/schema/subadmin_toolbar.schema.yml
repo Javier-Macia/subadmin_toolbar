@@ -44,6 +44,13 @@ subadmin_toolbar.settings:
           status:
             type: string
             label: 'Status (enabled/disabled)'
+          subroles:
+            type: sequence
+            label: 'Allowed subroles (subadmin_toolbar_subroles)'
+            requiredKey: false
+            sequence:
+              type: string
+              label: 'Subrole ID'
           weight:
             type: integer
             label: 'Weight'
@@ -75,6 +82,13 @@ subadmin_toolbar.settings:
             sequence:
               type: string
               label: 'Role name'
+          subroles:
+            type: sequence
+            label: 'Allowed subroles (subadmin_toolbar_subroles)'
+            requiredKey: false
+            sequence:
+              type: string
+              label: 'Subrole ID'
           weight:
             type: integer
             label: 'Weight'
