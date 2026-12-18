@@ -53,6 +53,14 @@ Navigate to:
 
 Finally, grant the **Access the Subadmin Toolbar** permission to the roles that should see it.
 
+The settings pages need the **Administer the Subadmin Toolbar** permission (restricted). Widgets run block plugins for every user who sees the toolbar, so give it only to trusted roles. Update 10006 grants it to the roles that had "Administer site configuration".
+
+The logo accepts PNG, GIF, JPG and WebP files up to 512 KB. SVG is not accepted, because a public SVG file can run scripts when opened directly. A replaced logo becomes a temporary file that cron removes.
+
+The Google Fonts stylesheets cannot carry an integrity hash. For a CSP-strict or GDPR-strict site, enable `subadmin_toolbar_local_material_icons` and `subadmin_toolbar_local_fontawesome`. The Font Awesome CDN file is loaded with an integrity hash.
+
+A widget block that depends on the visitor or the page must declare its own cache contexts. Widgets are rendered in every page of every user that can see the toolbar.
+
 Link URLs must start with `/` (internal path) or be a valid external URL; unsafe protocols such as `javascript:` are rejected.
 
 ## Separators
@@ -97,6 +105,17 @@ The toolbar registers with Drupal's displace API: `#subadmin-toolbar` carries `d
 Attributes on `#subadmin-toolbar`: `data-position` (`top`, `left`, `right`), `data-sidebar-mode` (`fixed`, `collapsible`), `data-sidebar-collapsed` (configured start state), `data-layout-mode`. On `<html>`: `data-subadmin-sidebar` (`collapsed` or `expanded`, set early from storage in collapsible mode). The class `is-narrow` marks the hamburger layout.
 
 CSS custom properties on `:root` maintained by the module (pixels): `--subadmin-toolbar-offset` (space taken above the content by the toolbar and other top bars), `--subadmin-toolbar-left` and `--subadmin-toolbar-right` (space taken at each side, including other left bars), `--subadmin-toolbar-pad-left` and `--subadmin-toolbar-pad-right` (only the sidebar's own current width, used for body padding), `--subadmin-toolbar-content-top` (`0px` in sidebar mode). On the toolbar: `--subadmin-toolbar-sidebar-width` and `--subadmin-toolbar-height`. A theme that applies `transform`, `filter` or `backdrop-filter` to `#subadmin-toolbar` changes the containing block of the rail flyouts, which are `position: fixed`. A theme that adds its own fixed regions can read the pad variables to stay clear of the sidebar.
+
+## Dark mode
+
+The toolbar uses the dark colors when the page carries `data-theme="dark"` or `data-color-scheme="dark"` (on `<html>`, `<body>` or the toolbar). When the page names no color scheme at all, it follows the visitor's system (`prefers-color-scheme`). A page that sets `data-theme="light"` stays light.
+
+## Source layout
+
+Each stylesheet and script is split in small files that load in the order listed (see `subadmin_toolbar.libraries.yml`). The order is the cascade: add a rule to the file of its topic, or add a new file to the library at the right place.
+
+- `css/toolbar/` and `js/toolbar/`: the toolbar. The scripts share their functions and state through `Drupal.subadminToolbarCore`; `Drupal.subadminToolbar.recalculate()` is the public function.
+- `css/admin/` and `js/admin/`: the visual builder of the links form (`Drupal.subadminAdminCore`). The behavior `subadminToolbarAdmin` is completed by each part with `Object.assign`.
 
 ## License
 
