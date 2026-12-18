@@ -59,3 +59,15 @@
     --subadmin-toolbar-submenu-bg: var(--subadmin-toolbar-dark-submenu-bg, #111);
     --subadmin-toolbar-border: var(--subadmin-toolbar-dark-border, #333);
 }
+
+/* No color scheme named by the page: follow the visitor's system. A theme that
+   sets data-theme or data-color-scheme (light or dark) keeps control. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]):not([data-color-scheme]) #subadmin-toolbar:not([data-theme]):not([data-color-scheme]) {
+        --subadmin-toolbar-bg: var(--subadmin-toolbar-dark-bg, #111);
+        --subadmin-toolbar-text: var(--subadmin-toolbar-dark-text, #fff);
+        --subadmin-toolbar-hover-bg: var(--subadmin-toolbar-dark-hover-bg, #222);
+        --subadmin-toolbar-submenu-bg: var(--subadmin-toolbar-dark-submenu-bg, #111);
+        --subadmin-toolbar-border: var(--subadmin-toolbar-dark-border, #333);
+    }
+}
