@@ -1,0 +1,47 @@
+/* Touch devices: targets of at least 44px (WCAG 2.5.8 recommends it). */
+@media (pointer: coarse) {
+    #subadmin-toolbar .subadmin-toolbar-title-link,
+    #subadmin-toolbar .subadmin-toolbar-link,
+    #subadmin-toolbar .subadmin-toolbar-sublink,
+    #subadmin-toolbar .subadmin-toolbar-split,
+    #subadmin-toolbar .subadmin-toolbar-toggle,
+    #subadmin-toolbar .subadmin-toolbar-collapse-toggle {
+        min-height: 44px;
+        min-width: 44px;
+        touch-action: manipulation;
+    }
+}
+
+/* Visitors who ask for less motion get no transitions or animations. */
+@media (prefers-reduced-motion: reduce) {
+    #subadmin-toolbar,
+    #subadmin-toolbar *,
+    #subadmin-toolbar *::before,
+    #subadmin-toolbar *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+}
+
+/* High contrast mode: colors are forced, so focus and hover need borders. */
+@media (forced-colors: active) {
+    #subadmin-toolbar {
+        border-bottom: 1px solid CanvasText;
+    }
+    #subadmin-toolbar a:focus-visible,
+    #subadmin-toolbar button:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+    #subadmin-toolbar a:hover,
+    #subadmin-toolbar button:hover,
+    #subadmin-toolbar .is-open > .subadmin-toolbar-link {
+        outline: 1px solid Highlight;
+        outline-offset: -1px;
+    }
+    #subadmin-toolbar .subadmin-toolbar-submenu {
+        border: 1px solid CanvasText;
+    }
+}

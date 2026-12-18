@@ -23,6 +23,7 @@ toolbar:
       css/toolbar/separators.css: {}
       css/toolbar/link-descriptions-1.css: {}
       css/toolbar/link-descriptions-2.css: {}
+      css/toolbar/accessibility.css: {}
   js:
     js/toolbar/state.js: {}
     js/toolbar/flyout.js: {}
