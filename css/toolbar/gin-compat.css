@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Compatibilidad Gin Theme
+   ========================================================================== */
+#gin_sidebar,
+.gin-sidebar-draggable {
+    top: var(--subadmin-toolbar-offset, 56px) !important;
+}
+
+#gin_sidebar {
+    height: calc(100vh - var(--subadmin-toolbar-offset, 56px)) !important;
+}
+
+/* Gin content below the toolbar: the secondary toolbar, or whichever sticky/content element comes first when it is hidden or absent. */
+.gin-secondary-toolbar,
+body.gin--secondary-toolbar-hidden .region-sticky-watcher,
+body:not(:has(.gin-secondary-toolbar)) .region-sticky-watcher,
+body.gin--secondary-toolbar-hidden:not(:has(.region-sticky-watcher)) .region-sticky,
+body:not(:has(.gin-secondary-toolbar)):not(:has(.region-sticky-watcher)) .region-sticky,
+body.gin--secondary-toolbar-hidden:not(:has(.region-sticky-watcher)):not(:has(.region-sticky)) #block-gin-content,
+body.gin--secondary-toolbar-hidden:not(:has(.region-sticky-watcher)):not(:has(.region-sticky)) .page-content,
+body:not(:has(.gin-secondary-toolbar)):not(:has(.region-sticky-watcher)):not(:has(.region-sticky)) #block-gin-content,
+body:not(:has(.gin-secondary-toolbar)):not(:has(.region-sticky-watcher)):not(:has(.region-sticky)) .page-content {
+    margin-top: var(--subadmin-toolbar-content-top, var(--subadmin-toolbar-height, 56px)) !important;
+}
+
+/* Cabecera de Gin (título de página y acciones sticky): se posiciona debajo de subadmin-toolbar sin solaparse */
+.region-sticky,
+.region-sticky--is-sticky {
+    top: var(--subadmin-toolbar-offset, 56px) !important;
+    inset-block-start: var(--subadmin-toolbar-offset, 56px) !important;
+    z-index: calc(var(--subadmin-toolbar-z-index, 1000) - 10) !important;
+}
+
+.gin-sticky,
+.gin--edit-form .region-header,
+.gin-secondary-toolbar #admin-toolbar-search-field-tab {
+    display: none !important;
+}
+
+/* ==========================================================================
+   Subadmin Toolbar - Widgets en Escritorio (Alineados a la derecha del todo)
+   ========================================================================== */
+.subadmin-toolbar-widgets {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    height: 100%;
+    flex-shrink: 0;
+    padding-left: 16px;
+    position: relative;
+    overflow: visible;
+}
+
+.subadmin-toolbar-widget {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    position: relative;
+    overflow: visible;
+}
+
+.subadmin-toolbar-widget .block {
+    margin: 0;
+    padding: 0;
+}
+
+/* Disposición horizontal para bloques de menú (ej: menú de cuenta) en la barra */
+.subadmin-toolbar-widget ul.menu {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 4px;
+}
+
+.subadmin-toolbar-widget ul.menu li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.subadmin-toolbar-widget ul.menu a {
+    color: var(--subadmin-toolbar-text);
+    text-decoration: none;
+    font-size: var(--subadmin-toolbar-font-size, 14px);
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.subadmin-toolbar-widget ul.menu a:hover {
+    background-color: var(--subadmin-toolbar-hover-bg);
+    color: var(--subadmin-toolbar-accent);
+}
+.subadmin-toolbar-logo-img {
+  height: 24px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}

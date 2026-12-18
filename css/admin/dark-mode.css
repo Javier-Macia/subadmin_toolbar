@@ -1,0 +1,124 @@
+/* ==========================================
+   EXPLICIT DARK MODE OVERRIDES (Gin / Drupal theme-dark)
+   ========================================== */
+
+html[data-gin-color-scheme="dark"] .subadmin-admin-header,
+html[data-gin-color-scheme="dark"] .subadmin-visual-builder-container,
+body.gin--dark-mode .subadmin-admin-header,
+body.gin--dark-mode .subadmin-visual-builder-container,
+body.theme-dark .subadmin-admin-header,
+body.theme-dark .subadmin-visual-builder-container,
+[data-theme="dark"] .subadmin-admin-header,
+[data-theme="dark"] .subadmin-visual-builder-container,
+[data-theme="dark"] :root .subadmin-admin-header,
+[data-theme="dark"] :root .subadmin-visual-builder-container,
+.gin--dark-mode .subadmin-admin-header,
+.gin--dark-mode .subadmin-visual-builder-container {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+html[data-gin-color-scheme="dark"] .subadmin-builder-preview,
+html[data-gin-color-scheme="dark"] .subadmin-builder-editor,
+body.gin--dark-mode .subadmin-builder-preview,
+body.gin--dark-mode .subadmin-builder-editor,
+body.theme-dark .subadmin-builder-preview,
+body.theme-dark .subadmin-builder-editor,
+[data-theme="dark"] .subadmin-builder-preview,
+[data-theme="dark"] .subadmin-builder-editor,
+[data-theme="dark"] :root .subadmin-builder-preview,
+[data-theme="dark"] :root .subadmin-builder-editor,
+.gin--dark-mode .subadmin-builder-preview,
+.gin--dark-mode .subadmin-builder-editor {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+html[data-gin-color-scheme="dark"] .subadmin-drag-item-header,
+html[data-gin-color-scheme="dark"] .subadmin-tree-filter,
+body.gin--dark-mode .subadmin-drag-item-header,
+body.gin--dark-mode .subadmin-tree-filter,
+body.theme-dark .subadmin-drag-item-header,
+body.theme-dark .subadmin-tree-filter,
+[data-theme="dark"] .subadmin-drag-item-header,
+[data-theme="dark"] .subadmin-tree-filter,
+.gin--dark-mode .subadmin-drag-item-header,
+.gin--dark-mode .subadmin-tree-filter {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+html[data-gin-color-scheme="dark"] .subadmin-form-group input[type="text"],
+html[data-gin-color-scheme="dark"] .subadmin-form-group select,
+html[data-gin-color-scheme="dark"] .subadmin-roles-column,
+body.gin--dark-mode .subadmin-form-group input[type="text"],
+body.gin--dark-mode .subadmin-form-group select,
+body.gin--dark-mode .subadmin-roles-column,
+body.theme-dark .subadmin-form-group input[type="text"],
+body.theme-dark .subadmin-form-group select,
+body.theme-dark .subadmin-roles-column,
+[data-theme="dark"] .subadmin-form-group input[type="text"],
+[data-theme="dark"] .subadmin-form-group select,
+[data-theme="dark"] .subadmin-roles-column,
+[data-theme="dark"] :root .subadmin-form-group input[type="text"],
+[data-theme="dark"] :root .subadmin-form-group select,
+[data-theme="dark"] :root .subadmin-roles-column,
+.gin--dark-mode .subadmin-form-group input[type="text"],
+.gin--dark-mode .subadmin-form-group select,
+.gin--dark-mode .subadmin-roles-column {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html[data-gin-color-scheme="dark"] .subadmin-form-group label,
+[data-theme="dark"] .subadmin-form-group label {
+  color: #f8fafc !important;
+}
+
+/* Block-specific settings container inside widget configuration */
+.subadmin-block-settings-wrapper {
+  margin-top: 1rem;
+  padding: 1.1rem 1.25rem;
+  background-color: var(--color-bg-app, #f8fafc);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 8px;
+}
+
+.subadmin-block-settings-wrapper > legend {
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0 0.5rem;
+  color: var(--color-text, #1e293b);
+}
+
+.subadmin-block-settings-wrapper .form-item {
+  margin-top: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+html[data-gin-color-scheme="dark"] .subadmin-block-settings-wrapper,
+body.gin--dark-mode .subadmin-block-settings-wrapper,
+body.theme-dark .subadmin-block-settings-wrapper,
+[data-theme="dark"] .subadmin-block-settings-wrapper {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html[data-gin-color-scheme="dark"] .subadmin-block-settings-wrapper > legend,
+body.gin--dark-mode .subadmin-block-settings-wrapper > legend,
+body.theme-dark .subadmin-block-settings-wrapper > legend,
+[data-theme="dark"] .subadmin-block-settings-wrapper > legend {
+  color: #f8fafc !important;
+}
+
+/* Unsaved changes notice, icon picker and confirmation dialog */
+.subadmin-dirty {
+  margin: 0;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.875rem;
+  color: #7c2d12;
+  background: #ffedd5;
+  border-radius: 6px;
+}

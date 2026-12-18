@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Subadmin Toolbar - CSS v2.1.0
+   Optimized, lightweight & responsive
+   ========================================================================== */
+
+/* --- Variables --- */
+
+/* Page-level defaults. Themes can override these on :root, but the color
+   variables are redefined on #subadmin-toolbar itself just below, so a :root
+   override of a color only takes effect through the appearance options. */
+:root {
+    --subadmin-toolbar-height: 56px;
+    --subadmin-toolbar-z-index: 502;
+    --subadmin-toolbar-accent: #0073ff;
+    --subadmin-toolbar-bg: #ffffff;
+    --subadmin-toolbar-text: #000000;
+    --subadmin-toolbar-hover-bg: #eef1f5;
+    --subadmin-toolbar-submenu-bg: #ffffff;
+    --subadmin-toolbar-border: #e6e6e6;
+    --subadmin-toolbar-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --subadmin-toolbar-font-size: 14px;
+    --subadmin-toolbar-font-weight: 500;
+    --subadmin-toolbar-icon-size: 24px;
+    --subadmin-toolbar-icon-opacity: 0.7;
+    --subadmin-toolbar-offset: var(--subadmin-toolbar-height);
+    --subadmin-toolbar-left: 0px;
+}
+
+/* Modo oscuro */
+[data-theme="dark"],
+[data-color-scheme="dark"] {
+    --subadmin-toolbar-bg: #111;
+    --subadmin-toolbar-text: #fff;
+    --subadmin-toolbar-hover-bg: #222;
+    --subadmin-toolbar-submenu-bg: #111;
+    --subadmin-toolbar-border: #333;
+}
+
+/* Colors set in the appearance options. The inline style of the toolbar
+   carries --subadmin-toolbar-light-* and --subadmin-toolbar-dark-*; an unset
+   one falls back to the defaults above. These declarations sit on the
+   toolbar element, so they win over any value a theme inherits from :root or
+   from [data-theme="dark"]; the fallbacks repeat the :root defaults. */
+#subadmin-toolbar {
+    --subadmin-toolbar-bg: var(--subadmin-toolbar-light-bg, #ffffff);
+    --subadmin-toolbar-text: var(--subadmin-toolbar-light-text, #000000);
+    --subadmin-toolbar-hover-bg: var(--subadmin-toolbar-light-hover-bg, #eef1f5);
+    --subadmin-toolbar-submenu-bg: var(--subadmin-toolbar-light-submenu-bg, #ffffff);
+    --subadmin-toolbar-border: var(--subadmin-toolbar-light-border, #e6e6e6);
+}
+
+[data-theme="dark"] #subadmin-toolbar,
+[data-color-scheme="dark"] #subadmin-toolbar,
+#subadmin-toolbar[data-theme="dark"],
+#subadmin-toolbar[data-color-scheme="dark"] {
+    --subadmin-toolbar-bg: var(--subadmin-toolbar-dark-bg, #111);
+    --subadmin-toolbar-text: var(--subadmin-toolbar-dark-text, #fff);
+    --subadmin-toolbar-hover-bg: var(--subadmin-toolbar-dark-hover-bg, #222);
+    --subadmin-toolbar-submenu-bg: var(--subadmin-toolbar-dark-submenu-bg, #111);
+    --subadmin-toolbar-border: var(--subadmin-toolbar-dark-border, #333);
+}

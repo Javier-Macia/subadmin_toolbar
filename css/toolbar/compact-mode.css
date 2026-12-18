@@ -1,0 +1,123 @@
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-item:hover>.subadmin-toolbar-submenu,
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-subitem:hover>.subadmin-toolbar-submenu,
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-item.is-open>.subadmin-toolbar-submenu,
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-subitem.is-open>.subadmin-toolbar-submenu {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+/* Only the pointer waits for the open delay; keyboard focus opens at once. */
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-item:hover>.subadmin-toolbar-submenu,
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-subitem:hover>.subadmin-toolbar-submenu {
+    transition-delay: var(--subadmin-toolbar-open-delay, 0s);
+}
+
+/* Escape hides a menu opened by hover until the pointer leaves (WCAG 1.4.13). */
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-item.is-dismissed>.subadmin-toolbar-submenu,
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-subitem.is-dismissed>.subadmin-toolbar-submenu {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition-delay: 0s;
+}
+
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-item.has-submenu:hover>.subadmin-toolbar-link .subadmin-toolbar-caret,
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-item.has-submenu.is-open>.subadmin-toolbar-link .subadmin-toolbar-caret {
+    transform: rotate(180deg);
+}
+
+/* Items moved into "More" open their own submenus to the left, away from the edge. */
+#subadmin-toolbar:not(.is-narrow) .subadmin-toolbar-more .subadmin-toolbar-submenu .subadmin-toolbar-submenu {
+    left: auto !important;
+    right: 100% !important;
+}
+
+/* ==========================================================================
+   Modo compacto/móvil: .is-narrow
+   ========================================================================== */
+#subadmin-toolbar.is-narrow .subadmin-toolbar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-collapse {
+    position: absolute;
+    top: var(--subadmin-toolbar-height, 56px);
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background-color: var(--subadmin-toolbar-bg);
+    display: none;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
+    max-height: calc(100vh - var(--subadmin-toolbar-height, 56px));
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-top: 1px solid var(--subadmin-toolbar-border);
+    z-index: calc(var(--subadmin-toolbar-z-index, 1000) + 10);
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-collapse.is-active {
+    display: flex;
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-menu {
+    position: static;
+    width: 100%;
+    flex-direction: column;
+    background-color: transparent;
+    display: flex;
+    box-shadow: none;
+    height: auto;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-item {
+    width: 100%;
+    height: auto;
+    border-top: 1px solid var(--subadmin-toolbar-border);
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-link {
+    padding: 16px 56px 16px 16px;
+    width: 100%;
+    justify-content: flex-start;
+    position: relative;
+    height: auto;
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-submenu {
+    position: static;
+    box-shadow: none;
+    background-color: rgba(128, 128, 128, .05);
+    /* Global list styles add margins; the indentation comes from the links. */
+    margin: 0;
+    list-style: none;
+    box-sizing: border-box;
+    border-radius: 0;
+    padding: 0;
+    display: none;
+    width: 100%;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-submenu::before {
+    display: none;
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-item.is-expanded>.subadmin-toolbar-submenu,
+#subadmin-toolbar.is-narrow .subadmin-toolbar-subitem.is-expanded>.subadmin-toolbar-submenu {
+    display: block;
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-item.is-expanded>a,
+#subadmin-toolbar.is-narrow .subadmin-toolbar-subitem.is-expanded>a {
+    background-color: var(--subadmin-toolbar-hover-bg);
+}

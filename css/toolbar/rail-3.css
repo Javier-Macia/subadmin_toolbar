@@ -1,0 +1,81 @@
+@media (min-width: 769px) {
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow)[data-position="right"] .subadmin-toolbar-item>.subadmin-toolbar-submenu {
+        left: auto !important;
+        right: var(--subadmin-toolbar-flyout-edge, 64px) !important;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-submenu {
+        width: max-content;
+        min-width: var(--subadmin-toolbar-submenu-min-width, 220px);
+        max-width: 320px;
+        padding: 8px 0;
+        background-color: var(--subadmin-toolbar-submenu-bg);
+        border-radius: var(--subadmin-toolbar-radius, 4px);
+        box-shadow: var(--subadmin-toolbar-submenu-shadow, 0 4px 12px rgba(0, 0, 0, .4));
+        z-index: calc(var(--subadmin-toolbar-z-index) + 1);
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-subitem>.subadmin-toolbar-submenu {
+        display: block !important;
+        position: absolute;
+        top: 0 !important;
+        margin-top: -8px;
+        left: 100% !important;
+        right: auto !important;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow)[data-position="right"] .subadmin-toolbar-subitem>.subadmin-toolbar-submenu {
+        left: auto !important;
+        right: 100% !important;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-item:hover>.subadmin-toolbar-submenu,
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-subitem:hover>.subadmin-toolbar-submenu,
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-item.is-open>.subadmin-toolbar-submenu,
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-subitem.is-open>.subadmin-toolbar-submenu {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Escape hides a flyout opened by hover until the pointer leaves. */
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-item.is-dismissed>.subadmin-toolbar-submenu,
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-subitem.is-dismissed>.subadmin-toolbar-submenu {
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-sublink {
+        padding-block: 10px;
+        padding-inline: 16px;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-submenu .subadmin-toolbar-submenu .subadmin-toolbar-sublink {
+        padding-inline-start: 16px;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-subitem.has-submenu>.subadmin-toolbar-sublink .subadmin-toolbar-caret,
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-subitem.is-expanded>.subadmin-toolbar-sublink .subadmin-toolbar-caret {
+        transform: none;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow)[data-position="right"] .subadmin-toolbar-subitem.has-submenu>.subadmin-toolbar-sublink .subadmin-toolbar-caret {
+        transform: scaleX(-1);
+    }}
+
+/* The sidebar never animates its layout: the bar and the page jump straight to the new size. */
+@media (min-width: 769px) {
+    #subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow) {
+        transition: none;
+    }
+
+    /* Gin's sticky header and page wrapper would otherwise slide when the sidebar changes size. */
+    body:has(#subadmin-toolbar:is([data-position="left"], [data-position="right"]):not(.is-narrow)) :is(.region-sticky, .gin-secondary-toolbar, .dialog-off-canvas-main-canvas) {
+        transition: none !important;
+    }
+}

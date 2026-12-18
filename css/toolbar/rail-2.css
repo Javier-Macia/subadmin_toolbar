@@ -1,0 +1,94 @@
+@media (min-width: 769px) {
+
+    /* Top-level rows show the icon (or the initial) only; the text stays readable by assistive tech. */
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-item>.subadmin-toolbar-link {
+        position: relative;
+        justify-content: center;
+        padding-inline: 0;
+    }
+
+        :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-item>.subadmin-toolbar-link>.subadmin-toolbar-caret,
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-item>.subadmin-toolbar-split {
+        display: none;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-item>.subadmin-toolbar-link>.subadmin-toolbar-icon {
+        margin: 0;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-item>.subadmin-toolbar-link>.subadmin-toolbar-initial {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background-color: var(--subadmin-toolbar-hover-bg);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+    }
+
+    /* Widgets stack as a centered column of icon-only controls. */
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-widgets {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 0;
+        overflow: visible;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-widget {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        position: static;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-widget :is(button, [role="button"]) {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-widget :is(button, a, [role="button"]):focus-visible {
+        outline: 2px solid var(--subadmin-toolbar-accent);
+        outline-offset: 2px;
+    }
+
+        /* A widget that cannot shrink to an icon opts out with this class. */
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-widget.subadmin-widget-no-rail {
+        display: none;
+    }
+
+    /* Widget panels open sideways, toward the page, aligned to the bottom of their button. */
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow)[data-position="left"] .subadmin-toolbar-widget :is(.sat-theme-user-dropdown, .theme-dropdown-menu) {
+        top: auto;
+        bottom: 0;
+        left: calc(100% + 18px);
+        right: auto;
+        margin: 0;
+    }
+
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow)[data-position="right"] .subadmin-toolbar-widget :is(.sat-theme-user-dropdown, .theme-dropdown-menu) {
+        top: auto;
+        bottom: 0;
+        right: calc(100% + 18px);
+        left: auto;
+        margin: 0;
+    }
+
+    /* Submenus become flyouts at the side of the rail. A top-level flyout is
+       fixed so the scrolling menu column never clips it; script sets its row
+       and the edge it attaches to. The !important flags override the
+       equally flagged accordion rules of the expanded sidebar. */
+    :is(html[data-subadmin-sidebar="collapsed"] #subadmin-toolbar, html:not([data-subadmin-sidebar]) #subadmin-toolbar[data-sidebar-collapsed="true"])[data-sidebar-mode="collapsible"]:not(.is-narrow) .subadmin-toolbar-item>.subadmin-toolbar-submenu {
+        display: block !important;
+        position: fixed;
+        top: var(--subadmin-toolbar-flyout-top, 0px) !important;
+        left: var(--subadmin-toolbar-flyout-edge, 64px) !important;
+        right: auto !important;
+    }
+}

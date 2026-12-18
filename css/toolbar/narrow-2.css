@@ -1,0 +1,87 @@
+@media (max-width: 768px) {
+
+    #subadmin-toolbar .subadmin-toolbar-collapse.is-active {
+        display: flex;
+    }
+
+    #subadmin-toolbar .subadmin-toolbar-menu {
+        position: static;
+        width: 100%;
+        flex-direction: column;
+        background-color: transparent;
+        display: flex;
+        box-shadow: none;
+        height: auto;
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+    }
+
+    #subadmin-toolbar .subadmin-toolbar-item {
+        width: 100%;
+        height: auto;
+        border-top: 1px solid var(--subadmin-toolbar-border);
+    }
+
+    #subadmin-toolbar .subadmin-toolbar-link {
+        padding: 16px 56px 16px 16px;
+        width: 100%;
+        justify-content: flex-start;
+        position: relative;
+        height: auto;
+    }
+
+    #subadmin-toolbar .subadmin-toolbar-submenu {
+        position: static;
+        box-shadow: none;
+        background-color: rgba(128, 128, 128, .05);
+        margin: 0;
+        list-style: none;
+        box-sizing: border-box;
+        border-radius: 0;
+        padding: 0;
+        display: none;
+        width: 100%;
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    #subadmin-toolbar .subadmin-toolbar-submenu::before {
+        display: none;
+    }
+
+    #subadmin-toolbar .subadmin-toolbar-item.is-expanded>.subadmin-toolbar-submenu,
+    #subadmin-toolbar .subadmin-toolbar-subitem.is-expanded>.subadmin-toolbar-submenu {
+        display: block;
+    }
+
+    #subadmin-toolbar .subadmin-toolbar-item.is-expanded>a,
+    #subadmin-toolbar .subadmin-toolbar-subitem.is-expanded>a {
+        background-color: var(--subadmin-toolbar-hover-bg);
+    }
+
+    #subadmin-toolbar .subadmin-toolbar-item.has-submenu>a .subadmin-toolbar-caret,
+    #subadmin-toolbar .subadmin-toolbar-subitem.has-submenu>a .subadmin-toolbar-caret {
+        position: absolute;
+        top: 50%;
+        right: 4px;
+        margin-top: -24px;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: transform .3s cubic-bezier(.4, 0, .2, 1), background-color .2s;
+        transform: rotate(0deg);
+    }
+
+    #subadmin-toolbar .subadmin-toolbar-item.is-expanded>a .subadmin-toolbar-caret {
+        transform: rotate(180deg);
+    }
+
+    #subadmin-toolbar .subadmin-toolbar-subitem.is-expanded>a .subadmin-toolbar-caret {
+        transform: rotate(90deg);
+    }
+}

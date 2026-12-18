@@ -1,0 +1,118 @@
+#subadmin-toolbar.is-narrow .subadmin-toolbar-item.has-submenu>a .subadmin-toolbar-caret,
+#subadmin-toolbar.is-narrow .subadmin-toolbar-subitem.has-submenu>a .subadmin-toolbar-caret {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    margin-top: -24px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: transform .3s cubic-bezier(.4, 0, .2, 1), background-color .2s;
+    transform: rotate(0deg);
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-item.is-expanded>a .subadmin-toolbar-caret {
+    transform: rotate(180deg);
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-subitem.is-expanded>a .subadmin-toolbar-caret {
+    transform: rotate(90deg);
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-sublink {
+    padding: 12px 56px 12px 40px;
+    width: 100%;
+    box-sizing: border-box;
+    border-top: 1px solid var(--subadmin-toolbar-border);
+    position: relative;
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-submenu .subadmin-toolbar-submenu .subadmin-toolbar-sublink {
+    padding-inline-start: 64px;
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-widgets {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 14px 20px;
+    width: 100%;
+    box-sizing: border-box;
+    border-top: 1px solid var(--subadmin-toolbar-border);
+    background-color: var(--subadmin-toolbar-hover-bg, rgba(0, 0, 0, .04));
+    margin: 0;
+    height: auto;
+    min-height: 54px;
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-widget {
+    display: inline-flex;
+    align-items: center;
+    height: auto;
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-widget ul.menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-widget ul.menu a {
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--subadmin-toolbar-border);
+    border-radius: 6px;
+    background-color: var(--subadmin-toolbar-bg);
+    color: var(--subadmin-toolbar-text);
+    text-decoration: none;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+#subadmin-toolbar.is-narrow .subadmin-toolbar-widget ul.menu a:hover {
+    background-color: var(--subadmin-toolbar-hover-bg);
+    color: var(--subadmin-toolbar-accent);
+}
+
+#subadmin-toolbar.is-narrow .theme-dropdown-menu {
+    bottom: calc(100% + 8px);
+    top: auto;
+    margin-top: 0;
+    margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   Modo móvil: media query <= 768px
+   ========================================================================== */@media (max-width: 768px) {
+
+    #subadmin-toolbar .subadmin-toolbar-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+    }
+
+    #subadmin-toolbar .subadmin-toolbar-collapse {
+        position: absolute;
+        top: var(--subadmin-toolbar-height, 56px);
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background-color: var(--subadmin-toolbar-bg);
+        display: none;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
+        max-height: calc(100vh - var(--subadmin-toolbar-height, 56px));
+        overflow-y: auto;
+        overflow-x: hidden;
+        border-top: 1px solid var(--subadmin-toolbar-border);
+        z-index: calc(var(--subadmin-toolbar-z-index, 1000) + 10);
+    }
+}
