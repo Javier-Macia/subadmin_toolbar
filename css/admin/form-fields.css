@@ -10,41 +10,44 @@
   max-width: 28rem;
 }
 
-.subadmin-btn-add-item,
-.subadmin-btn-add-separator {
-  white-space: nowrap;
-  hyphens: none;
-}
-
-.subadmin-preview-actions {
+/* Type glyph. Each colour keeps at least 3:1 on the row, so links are quiet by hue, not by fading. */
+.subadmin-item-type {
   display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  justify-content: flex-end;
-}
-
-.subadmin-btn-add-separator {
-  background: transparent;
-  color: #2563eb;
-  border: 1px solid #2563eb;
-  border-radius: 6px;
-  padding: 0.35rem 0.85rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  cursor: pointer;
-}
-
-.subadmin-btn-add-separator:hover {
-  background: rgba(37, 99, 235, 0.08);
-}
-
-/* A separator is told apart by its mark and its muted title. */
-.subadmin-item-mark,
-.subadmin-separator-mark {
   flex: none;
+  color: var(--color-text-muted, #475569);
+}
+
+.subadmin-item-type .material-symbols-outlined {
+  font-size: 1.125rem;
+}
+
+.subadmin-item-type[data-type="link"] {
+  color: #76839a;
+}
+
+.subadmin-drag-item-header:is(:hover, :focus-within) .subadmin-item-type[data-type="link"],
+.subadmin-drag-item.is-active>.subadmin-drag-item-header .subadmin-item-type[data-type="link"] {
+  color: var(--color-text-muted, #475569);
+}
+
+.subadmin-item-type[data-type="button"] {
+  color: #2563eb;
+}
+
+/* Narrow rows: the controls drop to a second line before the title is cut short. */
+.subadmin-drag-item-header {
+  flex-wrap: wrap;
+}
+
+.subadmin-drag-item-header .subadmin-item-title-text {
+  flex: 1 1 7rem;
+}
+
+.subadmin-drag-item-header .subadmin-item-actions {
+  margin-inline-start: auto;
+}
+
+.subadmin-separator-mark {
   margin-inline-end: 0.4rem;
   padding: 0.05rem 0.45rem;
   border: 1px solid currentColor;
@@ -52,7 +55,6 @@
   font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
   opacity: 0.75;
 }
 

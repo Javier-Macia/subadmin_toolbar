@@ -23,6 +23,7 @@ toolbar:
       css/toolbar/separators.css: {}
       css/toolbar/link-descriptions-1.css: {}
       css/toolbar/link-descriptions-2.css: {}
+      css/toolbar/button-items.css: {}
       css/toolbar/accessibility.css: {}
   js:
     js/toolbar/state.js: {}
@@ -33,6 +34,7 @@ toolbar:
     js/toolbar/keydown.js: {}
     js/toolbar/overflow.js: {}
     js/toolbar/bind-controls.js: {}
+    js/toolbar/buttons.js: {}
     js/toolbar/behavior.js: {}
     js/subadmin-tooltip.js: {}
   dependencies:
@@ -53,6 +55,7 @@ admin_form:
     theme:
       css/admin/header-views.css: {}
       css/admin/tree-tools.css: {}
+      css/admin/builder-actions.css: {}
       css/admin/drag-items.css: {}
       css/admin/switches.css: {}
       css/admin/editor.css: {}
@@ -62,6 +65,7 @@ admin_form:
       css/admin/preview.css: {}
   js:
     js/admin/helpers.js: {}
+    js/admin/button-fields.js: {}
     js/admin/core.js: {}
     js/admin/items.js: {}
     js/admin/tree.js: {}

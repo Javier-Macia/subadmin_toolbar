@@ -3,6 +3,13 @@ services:
     parent: logger.channel_base
     arguments: ['subadmin_toolbar']
 
+  subadmin_toolbar.button_resolver:
+    class: Drupal\subadmin_toolbar\ButtonResolver
+    arguments:
+      - '@access_manager'
+      - '@router.route_provider'
+      - '@current_user'
+
   subadmin_toolbar.builder:
     class: Drupal\subadmin_toolbar\ToolbarBuilder
     arguments:
@@ -15,3 +22,4 @@ services:
       - '@entity_type.manager'
       - '@logger.channel.subadmin_toolbar'
       - '@module_handler'
+      - '@subadmin_toolbar.button_resolver'

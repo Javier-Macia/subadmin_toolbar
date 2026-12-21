@@ -426,6 +426,30 @@ class ToolbarBuilderTest extends KernelTestBase {
   }
 
   /**
+   * A titled separator can head a submenu; an untitled or doubled one cannot.
+   */
+  public function testTitledSeparatorMayOpenASubmenu(): void {
+    $this->setUpCurrentUser([], ['access subadmin toolbar']);
+    $sep = fn(string $id, string $pid, string $title = '') => ['id' => $id, 'pid' => $pid, 'type' => 'separator', 'title' => $title];
+    $this->setLinks([
+      $sep('top', '', 'Top'),
+      ['id' => 'p', 'title' => 'P', 'url' => ''],
+      $sep('head', 'p', 'Clinic'),
+      $sep('twin', 'p', 'Twin'),
+      ['id' => 'a', 'pid' => 'p', 'title' => 'A', 'url' => '/a'],
+      ['id' => 'q', 'title' => 'Q', 'url' => ''],
+      $sep('bare', 'q'),
+      ['id' => 'b', 'pid' => 'q', 'title' => 'B', 'url' => '/b'],
+      ['id' => 'c', 'title' => 'C', 'url' => '/c'],
+    ]);
+
+    $links = $this->container->get('subadmin_toolbar.builder')->build()['#links'];
+    $this->assertSame(['head', 'a'], array_keys($links['p']['below']));
+    $this->assertSame(['b'], array_keys($links['q']['below']));
+    $this->assertSame(['p', 'q', 'c'], array_keys($links));
+  }
+
+  /**
    * A parent whose only children are separators is a plain link.
    */
   public function testParentWithOnlySeparatorsHasNoSubmenu(): void {

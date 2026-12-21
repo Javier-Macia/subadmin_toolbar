@@ -91,8 +91,8 @@
 
       const prev = d.rows[gap - 1];
       const next = d.rows[gap];
-      // A separator cannot have children.
-      const max = prev ? prev.depth + (S.isSeparator(prev.li.nodeData) ? 0 : 1) : 0;
+      // A separator or a button cannot have children.
+      const max = prev ? prev.depth + (S.isLeaf(prev.li.nodeData) ? 0 : 1) : 0;
       const min = Math.min(next ? next.depth : 0, max);
       const wanted = d.startDepth + Math.round((d.clientX - d.startX) / d.indent);
       const depth = Math.max(min, Math.min(max, wanted));

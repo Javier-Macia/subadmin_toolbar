@@ -71,8 +71,66 @@ Besides links, the links list can hold separators: a line, with an optional grou
 - Top bar: a thin vertical line between two items. The title is not shown there, except inside a submenu or the "More" menu.
 - Collapsed rail: only the line.
 - A separator is not focusable and keyboard navigation skips it. It is exposed to assistive technology as `role="separator"` and, with a title, named after it.
-- A separator is only shown between two visible links of its level. Leading, trailing and consecutive separators (also those left that way by roles or disabled items) are not rendered, and a parent that only has separators is a plain link.
+- A separator is only shown between two visible links of its level. Trailing and consecutive separators (also those left that way by roles or disabled items) are not rendered, and a parent that only has separators is a plain link.
+- A separator with a title may open a submenu: it is the heading of the first group. Without a title, or at the top level, a leading separator is not rendered.
 - Existing links need no changes: an item without a type is a link.
+
+## Buttons
+
+Besides links and separators, the links list can hold buttons ("Add button"). A button sends a request to a **route of the site**, never to a raw URL, so the route keeps deciding who may use it and what it needs.
+
+- **Route name:** the machine name of a route (`my_module.my_action`). The button is shown only to users who pass the route's access checks; that access result goes into the cache metadata, so nobody gets a button from another user's cache. A missing route hides the button; the form refuses it when saving.
+- **Parameters:** optional, written as a query string (`node=5&type=blog`). A name that matches a `{placeholder}` of the route path fills it; the others are added to the URL. Every placeholder without a default needs a value. Values are fixed: there is no "current page" token. `token` is reserved for CSRF. A `GET` controller reads them from the request; in a `POST` they also travel in the URL.
+- **Go to after the action:** optional path of this site. It is sent as Drupal's `destination` parameter, which replaces any redirect the controller returns, so the action needs no code for it. Paths outside the site are refused.
+- **Method:** `POST` (default) renders a hidden form plus a submit button tied to it, for actions that change something. If the route requires a CSRF token (`_csrf_token: 'TRUE'`), the toolbar adds it for each session. `GET` renders a link styled as a button.
+- **Style:** a button row looks like a link row; only its icon sits inside a small key. "Outlined" draws the border of the key, "Filled" also tints it with the accent color. A button without an icon gets a default one, so the mark is always there. Icon, description, roles and subroles work as in a link.
+- **Confirmation text:** optional; the visitor must accept it before the request is sent. A POST button is locked while the request runs.
+- A button cannot have children, like a separator. In the collapsed rail it shrinks to its icon.
+
+### Where "Available action" comes from
+
+The module knows none of those actions. Each time the links form is built, `ButtonResolver::offeredRoutes()` walks every route of the site and keeps those that declare the option `_subadmin_toolbar_button`; the value of the option is the label in the list. Any module, of the site or contributed, joins the list by declaring it. Routes without the option still work: type their name in "Route name".
+
+The same guide is in the **Help** tab of the module settings.
+
+### Create a button in three steps
+
+1. **Declare the route** in `my_module.routing.yml`. The option `_subadmin_toolbar_button` lists it in the builder under "Available action".
+
+   ```yaml
+   my_module.rebuild_index:
+     path: '/my-module/rebuild-index'
+     defaults:
+       _controller: '\Drupal\my_module\Controller\RebuildIndexController::run'
+     methods: [POST]
+     requirements:
+       _permission: 'rebuild my index'
+       _csrf_token: 'TRUE'
+     options:
+       _subadmin_toolbar_button: 'Rebuild index'
+   ```
+
+2. **Write the controller**, an ordinary one. It decides where the visitor goes; the example returns to the page of the button.
+
+   ```php
+   final class RebuildIndexController extends ControllerBase {
+
+     public function run(Request $request): RedirectResponse {
+       // Do the work here.
+       $this->messenger()->addStatus($this->t('Index rebuilt.'));
+       // Back to the page of the button, only if it is on this site.
+       $referer = (string) $request->headers->get('referer');
+       $base = $request->getSchemeAndHttpHost() . $request->getBasePath() . '/';
+       $target = str_starts_with($referer, $base) ? $referer : Url::fromRoute('<front>')->toString();
+       return new RedirectResponse($target, 303);
+     }
+
+   }
+   ```
+
+3. **Add the button.** Rebuild caches. In **Menu links**, press "Add button", pick the action, save.
+
+Always keep `methods: [POST]`, a permission and `_csrf_token` on a route that changes something. The toolbar hides the button from users who fail those checks.
 
 ## Layout: top bar or sidebar
 

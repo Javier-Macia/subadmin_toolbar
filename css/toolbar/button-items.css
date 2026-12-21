@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Button items (type "button"). The row looks exactly like a link; the only
+   difference is a small key drawn around its icon. The key is a pseudo-element,
+   so labels stay aligned with those of the links.
+   ========================================================================== */
+#subadmin-toolbar button.subadmin-toolbar-button {
+    border: 0;
+    background: none;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    text-align: start;
+}
+
+#subadmin-toolbar li.is-button > button.subadmin-toolbar-button {
+    width: 100%;
+}
+
+#subadmin-toolbar .subadmin-toolbar-button .subadmin-toolbar-icon {
+    position: relative;
+    isolation: isolate;
+}
+
+#subadmin-toolbar .subadmin-toolbar-button .subadmin-toolbar-icon::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    z-index: -1;
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    pointer-events: none;
+}
+
+/* "Filled" style: the key is tinted with the accent colour. */
+#subadmin-toolbar .subadmin-toolbar-button.is-primary .subadmin-toolbar-icon::before {
+    border-color: var(--subadmin-toolbar-accent);
+    background: color-mix(in srgb, var(--subadmin-toolbar-accent) 25%, transparent);
+}
+
+#subadmin-toolbar .subadmin-toolbar-button:hover:not(:disabled) .subadmin-toolbar-icon::before {
+    border-color: var(--subadmin-toolbar-accent);
+    background: color-mix(in srgb, var(--subadmin-toolbar-accent) 40%, transparent);
+}
+
+/* The key goes down while the button is pressed. */
+#subadmin-toolbar .subadmin-toolbar-button:active:not(:disabled) .subadmin-toolbar-icon {
+    translate: 0 1px;
+}
+
+#subadmin-toolbar .subadmin-toolbar-button:active:not(:disabled) .subadmin-toolbar-icon::before {
+    border-bottom-width: 1px;
+}
+
+/* A request is on its way: the button cannot be sent twice. */
+#subadmin-toolbar .subadmin-toolbar-button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}

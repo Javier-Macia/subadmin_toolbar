@@ -70,7 +70,7 @@
   function demote(li, toSub) {
     li.classList.toggle('subadmin-toolbar-item', !toSub);
     li.classList.toggle('subadmin-toolbar-subitem', toSub);
-    var link = li.querySelector(':scope > a');
+    var link = li.querySelector(':scope > a, :scope > button.subadmin-toolbar-button');
     if (link) {
       link.classList.toggle('subadmin-toolbar-link', !toSub);
       link.classList.toggle('subadmin-toolbar-sublink', toSub);
