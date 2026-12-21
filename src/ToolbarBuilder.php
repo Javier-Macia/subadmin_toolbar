@@ -15,6 +15,7 @@ use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\Plugin\Context\ContextHandlerInterface;
 use Drupal\Core\Plugin\Context\ContextRepositoryInterface;
 use Drupal\Core\Plugin\ContextAwarePluginInterface;
+use Drupal\Core\Render\BubbleableMetadata;
 use Drupal\Core\Render\Element;
 use Drupal\Core\Session\AccountInterface;
 use Psr\Log\LoggerInterface;
@@ -39,6 +40,7 @@ class ToolbarBuilder {
     protected EntityTypeManagerInterface $entityTypeManager,
     protected LoggerInterface $logger,
     protected ModuleHandlerInterface $moduleHandler,
+    protected ButtonResolver $buttonResolver,
   ) {}
 
   /**
@@ -64,8 +66,8 @@ class ToolbarBuilder {
     $config = $this->configFactory->get('subadmin_toolbar.settings');
     $roles = $this->currentUser->getRoles();
 
-    // Collects what other modules' visibility rules depend on.
-    $metadata = CacheableMetadata::createFromRenderArray($build);
+    // Collects what other modules' visibility rules and the buttons depend on.
+    $metadata = BubbleableMetadata::createFromRenderArray($build);
     $links = $this->buildLinks($config->get('links') ?: [], $roles, $metadata);
     $widgets = $this->buildWidgets($config->get('widgets') ?: [], $roles, $metadata);
     if (!$links && !$widgets) {
@@ -94,7 +96,8 @@ class ToolbarBuilder {
       '#widgets' => $widgets,
       '#toolbar_title' => $title ?? '',
       '#toolbar_icon_url' => $icon_url,
-      '#accent_color' => preg_match('/^#[0-9a-f]{6}$/i', $accent_color) ? $accent_color : self::DEFAULT_ACCENT_COLOR,
+      '#accent_color' => $accent_color = preg_match('/^#[0-9a-f]{6}$/i', $accent_color) ? $accent_color : self::DEFAULT_ACCENT_COLOR,
+      '#on_accent_color' => ColorContrast::ratio('#ffffff', $accent_color) >= ColorContrast::ratio('#000000', $accent_color) ? '#ffffff' : '#000000',
       '#toolbar_title_link' => UrlHelper::stripDangerousProtocols((string) $general->get('toolbar_title_link')),
       '#hide_icon' => (bool) $general->get('hide_icon'),
       '#style_vars' => Appearance::styleVars($appearance),
@@ -105,15 +108,13 @@ class ToolbarBuilder {
         'sidebar_mode' => $appearance['sidebar_mode'],
         'sidebar_start_collapsed' => $appearance['sidebar_start_collapsed'],
       ],
-      '#attached' => [
-        'library' => array_filter([
-          'subadmin_toolbar/toolbar',
-          $general->get('enable_font_awesome') ? 'subadmin_toolbar/font_awesome' : NULL,
-          $appearance['position'] !== 'top' && $appearance['sidebar_mode'] === 'collapsible' ? 'subadmin_toolbar/sidebar_init' : NULL,
-        ]),
-      ],
       '#weight' => -100,
     ];
+    $metadata->addAttachments(['library' => array_filter([
+      'subadmin_toolbar/toolbar',
+      $general->get('enable_font_awesome') ? 'subadmin_toolbar/font_awesome' : NULL,
+      $appearance['position'] !== 'top' && $appearance['sidebar_mode'] === 'collapsible' ? 'subadmin_toolbar/sidebar_init' : NULL,
+    ])]);
     $metadata->applyTo($build);
 
     return $build;
@@ -140,22 +141,32 @@ class ToolbarBuilder {
    *
    * Separators follow the same filters as links. A separator is only kept
    * between two visible links of its level, so a parent that is left with
-   * separators alone is not a parent.
+   * separators alone is not a parent. A button leads to a route and is shown
+   * only to users who may use it; like a separator it cannot be a parent.
    */
-  protected function buildLinks(array $stored_links, array $user_roles, CacheableMetadata $cacheability): array {
+  protected function buildLinks(array $stored_links, array $user_roles, BubbleableMetadata $cacheability): array {
     $links = [];
     foreach ($stored_links as $index => $link) {
       $is_separator = ($link['type'] ?? 'link') === 'separator';
+      $is_button = ($link['type'] ?? 'link') === 'button';
       if ((!$is_separator && empty($link['title'])) || !$this->isVisible($link, $user_roles, $cacheability)) {
+        continue;
+      }
+      $button_url = $is_button ? $this->buttonResolver->resolve((string) ($link['route'] ?? ''), $cacheability, $this->buttonResolver->buttonParameters($link)) : NULL;
+      if ($is_button && $button_url === NULL) {
         continue;
       }
       $id = !empty($link['id']) ? $link['id'] : 'link_' . $index;
       $links[$id] = [
         'id' => $id,
-        'type' => $is_separator ? 'separator' : 'link',
+        'dom_id' => Html::cleanCssIdentifier($id),
+        'type' => $is_separator ? 'separator' : ($is_button ? 'button' : 'link'),
         'pid' => $link['pid'] ?? '',
         'title' => $link['title'] ?? '',
-        'url' => $is_separator || empty($link['url']) ? '#' : UrlHelper::stripDangerousProtocols($link['url']),
+        'url' => $is_button ? $button_url : ($is_separator || empty($link['url']) ? '#' : UrlHelper::stripDangerousProtocols($link['url'])),
+        'method' => ($link['method'] ?? 'post') === 'get' ? 'get' : 'post',
+        'variant' => ($link['variant'] ?? 'primary') === 'outline' ? 'outline' : 'primary',
+        'confirm' => $is_button ? trim((string) ($link['confirm'] ?? '')) : '',
         'icon' => $is_separator ? '' : ($link['icon'] ?? ''),
         'icon_type' => $link['icon_type'] ?? 'material-symbols-outlined',
         'description' => $is_separator ? '' : trim($link['description'] ?? ''),
@@ -230,7 +241,7 @@ class ToolbarBuilder {
   /**
    * Renders the widgets visible to the given roles.
    */
-  protected function buildWidgets(array $stored_widgets, array $user_roles, CacheableMetadata $cacheability): array {
+  protected function buildWidgets(array $stored_widgets, array $user_roles, BubbleableMetadata $cacheability): array {
     $widgets = [];
     foreach ($stored_widgets as $index => $widget) {
       if (!$this->isVisible($widget, $user_roles, $cacheability)) {

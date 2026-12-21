@@ -57,7 +57,8 @@
       this.setTitle(li, data.title);
       q('.subadmin-editor-heading-text').textContent = data.title || (separator ? Drupal.t('Separator') : Drupal.t('New link'));
       if (!separator) {
-        data.url = q('.subadmin-editor-url').value;
+        const urlInput = q('.subadmin-editor-url');
+        if (urlInput) data.url = urlInput.value;
         data.iconType = q('.subadmin-editor-icon-type').value;
         data.icon = q('.subadmin-editor-icon').value;
         S.headerOf(li).querySelector('.subadmin-item-icon').innerHTML = S.iconMarkup(data.iconType, data.icon);
@@ -69,7 +70,8 @@
       };
       set('input[name$="[title]"]', data.title);
       if (!separator) {
-        set('input[name$="[url]"]', data.url);
+        if (S.isButton(data)) S.writeButtonFields(set, q);
+        else set('input[name$="[url]"]', data.url);
         set('select[name$="[icon_type]"]', data.iconType);
         set('input[name$="[icon]"]', data.icon);
         set('input[name$="[description]"]', q('.subadmin-editor-description').value);

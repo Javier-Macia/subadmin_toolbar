@@ -57,12 +57,16 @@
       ).join('');
 
       const separator = S.isSeparator(data);
-      const linkFieldsHTML = `
+      const button = S.isButton(data);
+      const urlGroupHTML = `
           <div class="subadmin-form-group">
             <label>${Drupal.t('URL or Drupal path')}
               <input type="text" class="subadmin-editor-url" value="${S.esc(field('input[name$="[url]"]'))}" placeholder="/admin/content">
             </label>
           </div>
+        `;
+      const linkFieldsHTML = `
+          ${button ? S.buttonFieldsHTML(field) : urlGroupHTML}
           <div class="subadmin-form-group">
             <label>${Drupal.t('Icon family')}
               <select class="subadmin-editor-icon-type">${iconOptionsHTML}</select>
@@ -89,11 +93,11 @@
       this.editorWrapper.innerHTML = `
         <div class="subadmin-editor-form">
           <h4 class="subadmin-editor-heading">
-            <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+            ${S.typeMarkup(data, 'subadmin-item-type')}
             <span class="subadmin-editor-heading-text">${S.esc(data.title || (separator ? Drupal.t('Separator') : Drupal.t('New link')))}</span>
           </h4>
           <div class="subadmin-form-group">
-            <label>${separator ? Drupal.t('Group title (optional)') : Drupal.t('Link title')}
+            <label>${separator ? Drupal.t('Group title (optional)') : (button ? Drupal.t('Button label') : Drupal.t('Link title'))}
               <input type="text" class="subadmin-editor-title" value="${S.esc(field('input[name$="[title]"]'))}">
             </label>
           </div>

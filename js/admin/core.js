@@ -50,6 +50,7 @@
     },
 
     buildUI() {
+      this.form.classList.add('subadmin-builder-form');
       this.form.insertAdjacentHTML('afterbegin', `
         <div class="subadmin-admin-header">
           <h3><span class="material-symbols-outlined" aria-hidden="true">widgets</span> ${Drupal.t('Subadmin Toolbar menu')}</h3>
@@ -72,6 +73,9 @@
               <span class="subadmin-preview-actions">
                 <button type="button" class="subadmin-btn-add-item">
                   <span class="material-symbols-outlined" aria-hidden="true">add</span> ${Drupal.t('Add')}
+                </button>
+                <button type="button" class="subadmin-btn-add-button">
+                  <span class="material-symbols-outlined" aria-hidden="true">smart_button</span> ${Drupal.t('Add button')}
                 </button>
                 <button type="button" class="subadmin-btn-add-separator">
                   <span class="material-symbols-outlined" aria-hidden="true">horizontal_rule</span> ${Drupal.t('Add separator')}

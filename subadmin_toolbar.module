@@ -33,6 +33,7 @@ function subadmin_toolbar_theme(array $existing, string $type, string $theme, st
         'toolbar_title' => NULL,
         'toolbar_icon_url' => NULL,
         'accent_color' => NULL,
+        'on_accent_color' => '#ffffff',
         'toolbar_title_link' => NULL,
         'hide_icon' => FALSE,
         'style_vars' => [],
