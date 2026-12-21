@@ -30,17 +30,6 @@
     var btn = S.bar && S.bar.querySelector('.subadmin-toolbar-collapse-toggle');
     if (!btn) return;
     var collapsed = S.isCollapsed();
-    var rail = S.isRail();
-    // The rail shows no text, so its top-level links carry a tooltip.
-    S.bar.querySelectorAll('.subadmin-toolbar-menu > .subadmin-toolbar-item > :is(a, button.subadmin-toolbar-button)').forEach(function (a) {
-      if (rail) {
-        var text = a.querySelector('.subadmin-toolbar-text');
-        if (text) S.setAttr(a, 'title', text.textContent.trim());
-      }
-      else {
-        S.dropAttr(a, 'title');
-      }
-    });
     S.bar.querySelectorAll('.has-submenu').forEach(S.syncAria);
     S.setAttr(btn, 'aria-expanded', String(!collapsed));
     var label = btn.querySelector('[data-label-collapse]');
