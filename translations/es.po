@@ -794,3 +794,171 @@ msgstr "El destino del botón %title debe ser una ruta de este sitio que empiece
 
 msgid "To choose where the visitor goes afterwards, fill in \"Go to after the action\"."
 msgstr "Para elegir a dónde va la persona después, rellena «Ir a, después de la acción»."
+
+msgid "Change the links, widgets and appearance of the toolbar. Widgets run block plugins for every user who sees the toolbar."
+msgstr "Cambiar los enlaces, widgets y apariencia de la barra. Los widgets ejecutan plugins de bloque para cada usuario que ve la barra."
+
+msgid "Provides a custom Gin-like toolbar for sub-administrators to access specific links depending on their role."
+msgstr "Proporciona una barra de herramientas al estilo de Gin para que los subadministradores accedan a enlaces según su rol."
+
+msgid "Subadmin Toolbar settings"
+msgstr "Configuración de Subadmin Toolbar"
+
+msgid "Links"
+msgstr "Enlaces"
+
+msgid "Link item"
+msgstr "Elemento de enlace"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Item type (link or separator)"
+msgstr "Tipo de elemento (enlace o separador)"
+
+msgid "Parent ID"
+msgstr "ID del elemento superior"
+
+msgid "Icon"
+msgstr "Icono"
+
+msgid "Route of a button"
+msgstr "Ruta de un botón"
+
+msgid "Parameters of a button, as a query string"
+msgstr "Parámetros de un botón, como cadena de consulta"
+
+msgid "Path a button goes to after its action"
+msgstr "Ruta a la que va un botón después de su acción"
+
+msgid "Request method of a button (get or post)"
+msgstr "Método de petición de un botón (get o post)"
+
+msgid "Style of a button (primary or outline)"
+msgstr "Estilo de un botón (primario o contorno)"
+
+msgid "Confirmation text of a button"
+msgstr "Texto de confirmación de un botón"
+
+msgid "Roles"
+msgstr "Roles"
+
+msgid "Role name"
+msgstr "Nombre del rol"
+
+msgid "Status (enabled/disabled)"
+msgstr "Estado (activado/desactivado)"
+
+msgid "Subroles"
+msgstr "Subroles"
+
+msgid "Allowed subroles (subadmin_toolbar_subroles)"
+msgstr "Subroles permitidos (subadmin_toolbar_subroles)"
+
+msgid "Subrole ID"
+msgstr "ID del subrol"
+
+msgid "Widget item"
+msgstr "Elemento de widget"
+
+msgid "Block Plugin ID"
+msgstr "ID del plugin de bloque"
+
+msgid "Custom Label"
+msgstr "Etiqueta personalizada"
+
+msgid "Display Label"
+msgstr "Mostrar etiqueta"
+
+msgid "Block Plugin Settings"
+msgstr "Configuración del plugin de bloque"
+
+msgid "Subadmin Toolbar General Settings"
+msgstr "Configuración general de Subadmin Toolbar"
+
+msgid "Toolbar Title"
+msgstr "Título de la barra"
+
+msgid "Toolbar Icon File ID"
+msgstr "ID del archivo de icono de la barra"
+
+msgid "Hide Toolbar Icon"
+msgstr "Ocultar el icono de la barra"
+
+msgid "Toolbar height in pixels"
+msgstr "Altura de la barra en píxeles"
+
+msgid "Horizontal padding of top-level items in pixels"
+msgstr "Espaciado horizontal de los elementos de primer nivel en píxeles"
+
+msgid "Minimum submenu width in pixels"
+msgstr "Anchura mínima del submenú en píxeles"
+
+msgid "Font size in pixels"
+msgstr "Tamaño de letra en píxeles"
+
+msgid "Icon size in pixels"
+msgstr "Tamaño de icono en píxeles"
+
+msgid "Light colors"
+msgstr "Colores claros"
+
+msgid "Dark colors"
+msgstr "Colores oscuros"
+
+msgid "Submenu open delay in milliseconds"
+msgstr "Retardo de apertura del submenú en milisegundos"
+
+msgid "Submenu close delay in milliseconds"
+msgstr "Retardo de cierre del submenú en milisegundos"
+
+msgid "Parent indicator style"
+msgstr "Estilo del indicador de submenú"
+
+msgid "Toolbar position"
+msgstr "Posición de la barra"
+
+msgid "Sidebar width in pixels"
+msgstr "Anchura de la barra lateral en píxeles"
+
+msgid "Toolbar colors (empty to inherit the stylesheet default)"
+msgstr "Colores de la barra (vacío para heredar el valor de la hoja de estilos)"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Material Icons Outlined"
+msgstr "Material Icons Outlined"
+
+msgid "Material Icons Round"
+msgstr "Material Icons Round"
+
+msgid "Material Icons Sharp"
+msgstr "Material Icons Sharp"
+
+msgid "Material Icons Two-Tone"
+msgstr "Material Icons Two-Tone"
+
+msgid "FontAwesome Solid (fas)"
+msgstr "FontAwesome Solid (fas)"
+
+msgid "FontAwesome Brands (fab)"
+msgstr "FontAwesome Brands (fab)"
+
+msgid "Subadmin Toolbar Subroles"
+msgstr "Subroles de Subadmin Toolbar"
+
+msgid "Lets the Subadmin Toolbar links and widgets be restricted to users with specific subroles."
+msgstr "Permite restringir los enlaces y widgets de Subadmin Toolbar a usuarios con subroles concretos."
+
+msgid "Subadmin Toolbar Local Material Icons"
+msgstr "Material Icons locales para Subadmin Toolbar"
+
+msgid "Configures Subadmin Toolbar to use local Material Icons / Symbols provided by native_material instead of Google Fonts CDN."
+msgstr "Configura Subadmin Toolbar para usar los Material Icons / Symbols locales de native_material en lugar de la CDN de Google Fonts."
+
+msgid "Subadmin Toolbar Local Font Awesome"
+msgstr "Font Awesome local para Subadmin Toolbar"
+
+msgid "Configures Subadmin Toolbar to use local Font Awesome icons provided by native_fontawesome instead of Cloudflare CDN."
+msgstr "Configura Subadmin Toolbar para usar los iconos locales de Font Awesome de native_fontawesome en lugar de la CDN de Cloudflare."

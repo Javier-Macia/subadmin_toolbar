@@ -24,6 +24,17 @@ function subadmin_toolbar_help(string $route_name, RouteMatchInterface $route_ma
 }
 
 /**
+ * Implements hook_locale_translation_projects_alter().
+ */
+function subadmin_toolbar_locale_translation_projects_alter(array &$projects): void {
+  // Set here because the module path differs between installations.
+  if (isset($projects['subadmin_toolbar'])) {
+    $path = \Drupal::service('extension.list.module')->getPath('subadmin_toolbar');
+    $projects['subadmin_toolbar']['info']['interface translation server pattern'] = $path . '/translations/%language.po';
+  }
+}
+
+/**
  * Implements hook_theme().
  */
 function subadmin_toolbar_theme(array $existing, string $type, string $theme, string $path): array {

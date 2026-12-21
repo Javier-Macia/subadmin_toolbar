@@ -34,19 +34,6 @@
   color: #2563eb;
 }
 
-/* Narrow rows: the controls drop to a second line before the title is cut short. */
-.subadmin-drag-item-header {
-  flex-wrap: wrap;
-}
-
-.subadmin-drag-item-header .subadmin-item-title-text {
-  flex: 1 1 7rem;
-}
-
-.subadmin-drag-item-header .subadmin-item-actions {
-  margin-inline-start: auto;
-}
-
 .subadmin-separator-mark {
   margin-inline-end: 0.4rem;
   padding: 0.05rem 0.45rem;
