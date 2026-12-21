@@ -71,7 +71,8 @@ Besides links, the links list can hold separators: a line, with an optional grou
 - Top bar: a thin vertical line between two items. The title is not shown there, except inside a submenu or the "More" menu.
 - Collapsed rail: only the line.
 - A separator is not focusable and keyboard navigation skips it. It is exposed to assistive technology as `role="separator"` and, with a title, named after it.
-- A separator is only shown between two visible links of its level. Leading, trailing and consecutive separators (also those left that way by roles or disabled items) are not rendered, and a parent that only has separators is a plain link.
+- A separator is only shown between two visible links of its level. Trailing and consecutive separators (also those left that way by roles or disabled items) are not rendered, and a parent that only has separators is a plain link.
+- A separator with a title may open a submenu: it is the heading of the first group. Without a title, or at the top level, a leading separator is not rendered.
 - Existing links need no changes: an item without a type is a link.
 
 ## Layout: top bar or sidebar
