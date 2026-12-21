@@ -10,12 +10,15 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\RendererInterface;
+use Drupal\subadmin_toolbar\ButtonResolver;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Configure the menu links of the Subadmin Toolbar.
  */
 class SettingsForm extends ToolbarFormBase {
+
+  use ButtonFieldsTrait;
 
   /**
    * Maximum nesting depth when drawing the tabledrag indentation.
@@ -28,6 +31,7 @@ class SettingsForm extends ToolbarFormBase {
     EntityTypeManagerInterface $entity_type_manager,
     ModuleHandlerInterface $module_handler,
     protected RendererInterface $renderer,
+    protected ButtonResolver $buttonResolver,
   ) {
     parent::__construct($config_factory, $typed_config_manager, $entity_type_manager, $module_handler);
   }
@@ -42,6 +46,7 @@ class SettingsForm extends ToolbarFormBase {
       $container->get('entity_type.manager'),
       $container->get('module_handler'),
       $container->get('renderer'),
+      $container->get('subadmin_toolbar.button_resolver'),
     );
   }
 
@@ -81,6 +86,7 @@ class SettingsForm extends ToolbarFormBase {
     }
     $form['#attached']['drupalSettings']['subadminToolbar']['availableIconTypes'] = $icon_type_options;
     $form['#attached']['drupalSettings']['subadminToolbar']['iconSuggestions'] = $this->getIconSuggestions();
+    $form['#attached']['drupalSettings']['subadminToolbar']['buttonRoutes'] = array_map('strval', $this->buttonResolver->offeredRoutes());
     $form['#tree'] = TRUE;
 
     $form['links_wrapper'] = [
@@ -134,8 +140,12 @@ class SettingsForm extends ToolbarFormBase {
       ];
 
       $is_separator = ($item['type'] ?? 'link') === 'separator';
+      $is_button = ($item['type'] ?? 'link') === 'button';
       if ($is_separator) {
         $row['#attributes']['class'][] = 'is-separator';
+      }
+      elseif ($is_button) {
+        $row['#attributes']['class'][] = 'is-button';
       }
 
       $row['title'] = [
@@ -144,7 +154,7 @@ class SettingsForm extends ToolbarFormBase {
         '#title' => $this->t('Title'),
         '#title_display' => 'invisible',
         '#default_value' => $item['title'] ?? '',
-        '#placeholder' => $is_separator ? $this->t('Group title (optional)') : $this->t('Link Title'),
+        '#placeholder' => $is_separator ? $this->t('Group title (optional)') : ($is_button ? $this->t('Button label') : $this->t('Link Title')),
       ];
       if ($is_separator) {
         $row['title']['#field_prefix'] = '<span class="subadmin-separator-mark">' . $this->t('Separator') . '</span>';
@@ -171,7 +181,7 @@ class SettingsForm extends ToolbarFormBase {
         ],
         'type' => [
           '#type' => 'hidden',
-          '#default_value' => $is_separator ? 'separator' : 'link',
+          '#default_value' => $is_separator ? 'separator' : ($is_button ? 'button' : 'link'),
           '#attributes' => ['class' => ['link-type']],
         ],
         'url' => [
@@ -212,7 +222,11 @@ class SettingsForm extends ToolbarFormBase {
         unset($row['configuration']['url'], $row['configuration']['icon_type'], $row['configuration']['icon'], $row['configuration']['description']);
         $row['configuration']['roles']['#description'] = $this->t('If no roles are selected, the separator will be visible to all authorized users.');
       }
-      $this->alterItemConfiguration($row['configuration'], $item, $is_separator ? 'separator' : 'link');
+      if ($is_button) {
+        unset($row['configuration']['url']);
+        $row['configuration'] += $this->buttonFields($item);
+      }
+      $this->alterItemConfiguration($row['configuration'], $item, $is_separator ? 'separator' : ($is_button ? 'button' : 'link'));
 
       $row['weight'] = [
         '#type' => 'weight',
@@ -249,6 +263,18 @@ class SettingsForm extends ToolbarFormBase {
       ],
       '#limit_validation_errors' => [['links_wrapper']],
       '#attributes' => ['class' => ['subadmin-btn-add-row']],
+    ];
+    $form['links_wrapper']['actions']['add_button'] = [
+      '#type' => 'submit',
+      '#value' => $this->t('Add button'),
+      '#name' => 'add_button_button',
+      '#submit' => ['::addButtonSubmit'],
+      '#ajax' => [
+        'callback' => '::linksAjaxCallback',
+        'wrapper' => 'links-wrapper',
+      ],
+      '#limit_validation_errors' => [['links_wrapper']],
+      '#attributes' => ['class' => ['subadmin-btn-add-button-row']],
     ];
     $form['links_wrapper']['actions']['add_separator'] = [
       '#type' => 'submit',
@@ -332,21 +358,25 @@ class SettingsForm extends ToolbarFormBase {
         continue;
       }
       $config = $item['configuration'] ?? [];
-      $is_separator = ($config['type'] ?? 'link') === 'separator';
+      $type = in_array($config['type'] ?? 'link', ['separator', 'button'], TRUE) ? $config['type'] : 'link';
+      $is_separator = $type === 'separator';
       $link = [
         'id' => $config['id'] ?? '',
-        'type' => $is_separator ? 'separator' : 'link',
+        'type' => $type,
         'pid' => $config['pid'] ?? '',
         'status' => $config['status'] ?? 'enabled',
         'title' => trim($item['title'] ?? ''),
-        'url' => $is_separator ? '' : trim($config['url'] ?? ''),
+        'url' => $type === 'link' ? trim($config['url'] ?? '') : '',
         'icon_type' => $is_separator ? '' : ($config['icon_type'] ?? ''),
         'icon' => $is_separator ? '' : ($config['icon'] ?? ''),
         'description' => $is_separator ? '' : trim($config['description'] ?? ''),
         'roles' => array_values(array_filter($config['roles'] ?? [])),
         'weight' => (int) ($item['weight'] ?? 0),
       ];
-      $this->alterItemValues($link, $config, $is_separator ? 'separator' : 'link');
+      if ($type === 'button') {
+        $link += $this->normalizeButton($config);
+      }
+      $this->alterItemValues($link, $config, $type);
       $links[] = $link;
     }
 
@@ -397,6 +427,13 @@ class SettingsForm extends ToolbarFormBase {
   }
 
   /**
+   * Submit callback for adding a button.
+   */
+  public function addButtonSubmit(array &$form, FormStateInterface $form_state): void {
+    $this->addItem($form_state, 'button');
+  }
+
+  /**
    * Appends an empty item of the given type and rebuilds the form.
    */
   protected function addItem(FormStateInterface $form_state, string $type): void {
@@ -409,7 +446,7 @@ class SettingsForm extends ToolbarFormBase {
       'title' => '',
       'url' => '',
       'icon_type' => $type === 'separator' ? '' : 'material-symbols-outlined',
-      'icon' => '',
+      'icon' => $type === 'button' ? 'bolt' : '',
       'description' => '',
       'roles' => [],
       'weight' => count($links),
@@ -456,8 +493,13 @@ class SettingsForm extends ToolbarFormBase {
       return;
     }
     foreach ($form_state->getValue(['links_wrapper', 'links']) ?? [] as $index => $item) {
-      // A separator has no URL.
-      if (($item['configuration']['type'] ?? 'link') === 'separator') {
+      // A separator has no URL; a button leads to a route, not to a URL.
+      $type = $item['configuration']['type'] ?? 'link';
+      if ($type === 'separator') {
+        continue;
+      }
+      if ($type === 'button') {
+        $this->validateButtonRoute($form_state, $index, $item);
         continue;
       }
       if (!$this->isValidUrl(trim($item['configuration']['url'] ?? ''))) {

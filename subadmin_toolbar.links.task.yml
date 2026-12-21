@@ -15,3 +15,9 @@ subadmin_toolbar.widgets_tab:
   route_name: subadmin_toolbar.widgets_settings
   base_route: subadmin_toolbar.settings
   weight: 30
+
+subadmin_toolbar.help_tab:
+  title: 'Help'
+  route_name: subadmin_toolbar.help
+  base_route: subadmin_toolbar.settings
+  weight: 40

@@ -4,12 +4,15 @@
  * Template for the Subadmin Toolbar.
  *
  * Available variables:
- * - links: Nested menu items (id, type, title, description, url, icon, icon_type, below).
- *   The type is link or separator; a separator only has a title.
+ * - links: Nested menu items (id, dom_id, type, title, description, url, icon,
+ *   icon_type, method, variant, confirm, below). The type is link, button or
+ *   separator; a separator only has a title. A button has method (get or
+ *   post), variant (primary or outline) and an optional confirmation text.
  * - widgets: Render arrays of the block widgets.
  * - toolbar_title: Brand title.
  * - toolbar_icon_url: URL of the uploaded brand icon, if any.
  * - accent_color: Validated hex accent color.
+ * - on_accent_color: Black or white, whichever reads better on the accent color.
  * - toolbar_title_link: URL the brand links to.
  * - hide_icon: Whether the brand icon is hidden.
  * - style_vars: Validated CSS custom properties (name => value) for the style
@@ -42,6 +45,25 @@
       <li class="{{ is_root ? 'subadmin-toolbar-item' : 'subadmin-toolbar-subitem' }} is-separator" role="separator"{% if link.title %} aria-label="{{ link.title|striptags }}"{% endif %}>
         {% if link.title %}
           <span class="subadmin-toolbar-separator-title" aria-hidden="true">{{ link.title }}</span>
+        {% endif %}
+      </li>
+    {% elseif link.type|default('link') == 'button' %}
+      {# A button leads to a route of the site. A POST button is a hidden form plus a submit button tied to it by the form attribute, so the button stays a direct child of the item. #}
+      {% set tip = link.description|default(with_title and is_root ? link.title|striptags : '') %}
+      {% set is_bubble = tip and not (is_root and with_title) %}
+      {% set form_id = 'subadmin-toolbar-form-' ~ link.dom_id %}
+      {% set button_classes = (is_root ? 'subadmin-toolbar-link' : 'subadmin-toolbar-sublink') ~ ' subadmin-toolbar-button is-' ~ link.variant %}
+      {# The icon carries the mark that tells a button from a link, so it is never empty. #}
+      {% set button_inner %}
+        {{ macros.render_icon(link.icon ? link : link|merge({icon: 'bolt', icon_type: 'material-symbols-outlined'})) }}
+        <span class="subadmin-toolbar-text">{{ link.title }}</span>
+      {% endset %}
+      <li class="{{ is_root ? 'subadmin-toolbar-item' : 'subadmin-toolbar-subitem' }} is-button">
+        {% if link.method == 'post' %}
+          <form id="{{ form_id }}" class="subadmin-toolbar-button-form" method="post" action="{{ link.url }}" hidden></form>
+          <button type="submit" form="{{ form_id }}" class="{{ button_classes }}"{% if link.confirm %} data-confirm="{{ link.confirm }}"{% endif %}{% if is_bubble %} data-tooltip="{{ tip }}" aria-description="{{ tip }}"{% elseif tip %} title="{{ tip }}"{% endif %}>{{ button_inner }}</button>
+        {% else %}
+          <a href="{{ link.url }}" class="{{ button_classes }}"{% if link.confirm %} data-confirm="{{ link.confirm }}"{% endif %}{% if is_bubble %} data-tooltip="{{ tip }}" aria-description="{{ tip }}"{% elseif tip %} title="{{ tip }}"{% endif %}>{{ button_inner }}</a>
         {% endif %}
       </li>
     {% else %}
@@ -81,7 +103,7 @@
 {% set position = appearance.position|default('top') %}
 {% set has_collapse_toggle = position != 'top' and appearance.sidebar_mode|default('fixed') == 'collapsible' and links %}
 {% if links or widgets %}
-  <div id="subadmin-toolbar" class="subadmin-toolbar gin-like-toolbar" role="navigation" aria-label="{{ 'Subadmin toolbar'|t }}" data-position="{{ position }}"{% if position != 'top' %} data-sidebar-mode="{{ appearance.sidebar_mode|default('fixed') }}"{% endif %}{% if has_collapse_toggle and appearance.sidebar_start_collapsed %} data-sidebar-collapsed="true"{% endif %} data-indicator="{{ appearance.indicator|default('caret') }}"{% if appearance.submenu_icons is same as(false) %} data-submenu-icons="hidden"{% endif %} style="--subadmin-toolbar-toggle-hover-color: {{ accent_color }}; --subadmin-toolbar-accent: {{ accent_color }};{% for name, value in style_vars %} {{ name }}: {{ value }};{% endfor %}">
+  <div id="subadmin-toolbar" class="subadmin-toolbar gin-like-toolbar" role="navigation" aria-label="{{ 'Subadmin toolbar'|t }}" data-position="{{ position }}"{% if position != 'top' %} data-sidebar-mode="{{ appearance.sidebar_mode|default('fixed') }}"{% endif %}{% if has_collapse_toggle and appearance.sidebar_start_collapsed %} data-sidebar-collapsed="true"{% endif %} data-indicator="{{ appearance.indicator|default('caret') }}"{% if appearance.submenu_icons is same as(false) %} data-submenu-icons="hidden"{% endif %} style="--subadmin-toolbar-toggle-hover-color: {{ accent_color }}; --subadmin-toolbar-accent: {{ accent_color }}; --subadmin-toolbar-on-accent: {{ on_accent_color }};{% for name, value in style_vars %} {{ name }}: {{ value }};{% endfor %}">
     <div class="subadmin-toolbar-inner">
       {% set brand %}
         {% if not hide_icon %}

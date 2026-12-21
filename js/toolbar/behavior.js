@@ -122,6 +122,7 @@
       S.bindSubmenuClicks(context);
       bindA11y(context);
       bindGlobal(context);
+      S.bindButtons(context);
     },
   };
 

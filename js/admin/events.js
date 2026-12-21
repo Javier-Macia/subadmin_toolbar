@@ -20,6 +20,7 @@
 
       container.addEventListener('click', (e) => {
         if (e.target.closest('.subadmin-btn-add-item')) return self.addItem(e, 'link');
+        if (e.target.closest('.subadmin-btn-add-button')) return self.addItem(e, 'button');
         if (e.target.closest('.subadmin-btn-add-separator')) return self.addItem(e, 'separator');
         if (e.target.closest('.subadmin-btn-expand-all')) return self.setAllCollapsed(false);
         if (e.target.closest('.subadmin-btn-collapse-all')) return self.setAllCollapsed(true);
@@ -78,7 +79,8 @@
       this.wasAddingItem = true;
       this.syncVisualToClassic();
 
-      const addBtn = document.querySelector(`#links-wrapper ${type === 'separator' ? '.subadmin-btn-add-separator-row' : '.subadmin-btn-add-row'}`);
+      const rowButtons = { separator: '.subadmin-btn-add-separator-row', button: '.subadmin-btn-add-button-row', link: '.subadmin-btn-add-row' };
+      const addBtn = document.querySelector(`#links-wrapper ${rowButtons[type]}`);
       if (addBtn) {
         addBtn.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
         addBtn.click();

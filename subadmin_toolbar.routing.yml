@@ -21,3 +21,11 @@ subadmin_toolbar.widgets_settings:
     _title: 'Subadmin Toolbar: Widgets'
   requirements:
     _permission: 'administer subadmin toolbar'
+
+subadmin_toolbar.help:
+  path: '/admin/config/user-interface/subadmin-toolbar/help'
+  defaults:
+    _controller: '\Drupal\subadmin_toolbar\Controller\HelpController::page'
+    _title: 'Subadmin Toolbar: Help'
+  requirements:
+    _permission: 'administer subadmin toolbar'

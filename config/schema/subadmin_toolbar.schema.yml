@@ -35,6 +35,30 @@ subadmin_toolbar.settings:
             type: string
             label: 'Description'
             requiredKey: false
+          route:
+            type: string
+            label: 'Route of a button'
+            requiredKey: false
+          params:
+            type: string
+            label: 'Parameters of a button, as a query string'
+            requiredKey: false
+          destination:
+            type: string
+            label: 'Path a button goes to after its action'
+            requiredKey: false
+          method:
+            type: string
+            label: 'Request method of a button (get or post)'
+            requiredKey: false
+          variant:
+            type: string
+            label: 'Style of a button (primary or outline)'
+            requiredKey: false
+          confirm:
+            type: string
+            label: 'Confirmation text of a button'
+            requiredKey: false
           roles:
             type: sequence
             label: 'Roles'

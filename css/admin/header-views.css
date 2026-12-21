@@ -106,18 +106,6 @@
   display: none !important;
 }
 
-.subadmin-preview-title {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-text-muted, #475569);
-  margin-bottom: 0.6rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 .subadmin-count {
   font-weight: 400;
   opacity: 0.8;

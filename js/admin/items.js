@@ -45,7 +45,7 @@
     createItemElement(node) {
       const disabled = node.status === 'disabled';
       const li = document.createElement('li');
-      li.className = 'subadmin-drag-item' + (disabled ? ' disabled-item' : '') + (S.isSeparator(node) ? ' is-separator' : '');
+      li.className = 'subadmin-drag-item' + (disabled ? ' disabled-item' : '') + (S.isSeparator(node) ? ' is-separator' : '') + (S.isButton(node) ? ' is-button' : '');
       li.dataset.id = node.id;
 
       li.innerHTML = `
@@ -56,9 +56,9 @@
           <button type="button" class="subadmin-drag-handle" aria-roledescription="${Drupal.t('sortable')}">
             <span class="material-symbols-outlined" aria-hidden="true">drag_indicator</span>
           </button>
-          <span class="subadmin-item-icon">${S.isSeparator(node) ? '<span class="material-symbols-outlined" aria-hidden="true">horizontal_rule</span>' : S.iconMarkup(node.iconType, node.icon)}</span>
-          <span class="subadmin-item-mark" hidden>${Drupal.t('Separator')}</span>
+          <span class="subadmin-item-icon">${S.isSeparator(node) ? '' : S.iconMarkup(node.iconType, node.icon)}</span>
           <span class="subadmin-item-title-text"></span>
+          ${S.typeMarkup(node, 'subadmin-item-type')}
           <span class="subadmin-item-actions">
             <label class="subadmin-toggle-switch" title="${Drupal.t('Enable/disable')}">
               <input type="checkbox" class="subadmin-status-toggle" ${disabled ? '' : 'checked'} aria-label="${Drupal.t('Enabled')}">
@@ -84,8 +84,6 @@
       const text = S.headerOf(li).querySelector('.subadmin-item-title-text');
       text.textContent = label;
       text.classList.toggle('is-untitled', !title);
-      // The mark tells a separator that has a title from a link.
-      S.headerOf(li).querySelector('.subadmin-item-mark').hidden = !separator || !title;
       S.headerOf(li).querySelector('.subadmin-drag-handle').setAttribute(
         'aria-label',
         Drupal.t('Reorder @title. Use the arrow keys to move it or change its level.', { '@title': label })
@@ -108,7 +106,7 @@
         if (!id) return;
         items.push({
           id,
-          type: value(tr, '.link-type', 'link') === 'separator' ? 'separator' : 'link',
+          type: ['separator', 'button'].includes(value(tr, '.link-type', 'link')) ? value(tr, '.link-type') : 'link',
           pid: value(tr, '.link-pid'),
           title: value(tr, 'input[name$="[title]"]'),
           url: value(tr, 'input[name$="[url]"]'),

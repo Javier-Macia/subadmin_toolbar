@@ -635,3 +635,162 @@ msgstr "Descripción"
 
 msgid "Short help shown in a bubble when hovering the link."
 msgstr "Ayuda breve que se muestra en un bocadillo al pasar el ratón por el enlace."
+
+msgid "Add button"
+msgstr "Añadir botón"
+
+msgid "Button"
+msgstr "Botón"
+
+msgid "Button label"
+msgstr "Texto del botón"
+
+msgid "Route name"
+msgstr "Nombre de la ruta"
+
+msgid "Request method"
+msgstr "Método de la petición"
+
+msgid "Style"
+msgstr "Estilo"
+
+msgid "Filled"
+msgstr "Relleno"
+
+msgid "Outlined"
+msgstr "Con borde"
+
+msgid "Confirmation text"
+msgstr "Texto de confirmación"
+
+msgid "POST (for actions that change something)"
+msgstr "POST (para acciones que cambian algo)"
+
+msgid "GET (opens the page)"
+msgstr "GET (abre la página)"
+
+msgid "e.g., my_module.my_action"
+msgstr "p. ej., mi_modulo.mi_accion"
+
+msgid "Machine name of a route of this site that takes no parameters. The route decides who may use it and, for actions, requires a CSRF token that the toolbar adds."
+msgstr "Nombre de máquina de una ruta de este sitio que no recibe parámetros. La ruta decide quién puede usarla y, en las acciones, exige un token CSRF que añade la barra."
+
+msgid "Optional. The visitor must accept this question before the request is sent."
+msgstr "Opcional. La persona debe aceptar esta pregunta antes de enviar la petición."
+
+msgid "The button %title needs the name of an existing route that takes no parameters."
+msgstr "El botón %title necesita el nombre de una ruta existente que no reciba parámetros."
+
+msgid "A route of this site that takes no parameters. The route decides who may use it."
+msgstr "Una ruta de este sitio que no recibe parámetros. La ruta decide quién puede usarla."
+
+msgid "The settings of this block could not be validated. Check the log for details."
+msgstr "No se pudieron validar los ajustes de este bloque. Revisa el registro para ver los detalles."
+
+msgid "Administer the Subadmin Toolbar"
+msgstr "Administrar la barra de subadministración"
+
+msgid "Available action"
+msgstr "Acción disponible"
+
+msgid "Other: type the route name"
+msgstr "Otra: escribe el nombre de la ruta"
+
+msgid "Parameters"
+msgstr "Parámetros"
+
+msgid "Optional. Written as a query string. Names that match a {placeholder} of the route path fill it; the others are added to the URL."
+msgstr "Opcional. Se escriben como una cadena de consulta. Los nombres que coinciden con un {marcador} de la ruta lo rellenan; los demás se añaden a la URL."
+
+msgid "Optional. Names that match a placeholder of the route path fill it; the others are added to the URL."
+msgstr "Opcional. Los nombres que coinciden con un marcador de la ruta lo rellenan; los demás se añaden a la URL."
+
+msgid "Routes of any module that declare the option @option."
+msgstr "Rutas de cualquier módulo que declaran la opción @option."
+
+msgid "A route of this site. The route decides who may use it."
+msgstr "Una ruta de este sitio. La ruta decide quién puede usarla."
+
+msgid "Machine name of a route of this site, as written in a *.routing.yml file. The route decides who may use it and, for actions, requires a CSRF token that the toolbar adds."
+msgstr "Nombre de máquina de una ruta de este sitio, tal como aparece en un fichero *.routing.yml. La ruta decide quién puede usarla y, en las acciones, exige un token CSRF que añade la barra."
+
+msgid "The button %title needs an existing route, and parameters that fill the placeholders of its path."
+msgstr "El botón %title necesita una ruta existente y parámetros que rellenen los marcadores de su dirección."
+
+msgid "Items of the toolbar"
+msgstr "Elementos de la barra"
+
+msgid "Link: opens a page. It may hold other items as a submenu."
+msgstr "Enlace: abre una página. Puede contener otros elementos como submenú."
+
+msgid "Button: sends a request to a route of the site, for actions such as clearing the cache. It cannot hold other items."
+msgstr "Botón: envía una petición a una ruta del sitio, para acciones como limpiar la caché. No puede contener otros elementos."
+
+msgid "Separator: divides a list. With a title, it may head a submenu."
+msgstr "Separador: divide una lista. Con título, puede encabezar un submenú."
+
+msgid "Add them in the \"Menu links\" tab, drag them to order them, and save."
+msgstr "Añádelos en la pestaña «Enlaces de menú», arrástralos para ordenarlos y guarda."
+
+msgid "Add a button for an existing action"
+msgstr "Añadir un botón para una acción que ya existe"
+
+msgid "Press \"Add button\"."
+msgstr "Pulsa «Añadir botón»."
+
+msgid "Pick it under \"Available action\", or type its route name."
+msgstr "Elígela en «Acción disponible» o escribe el nombre de su ruta."
+
+msgid "Set the parameters, the method, the style and, if the action is delicate, a confirmation text."
+msgstr "Indica los parámetros, el método, el estilo y, si la acción es delicada, un texto de confirmación."
+
+msgid "Save. Only the users allowed to use the route see the button."
+msgstr "Guarda. Solo ven el botón las personas que pueden usar la ruta."
+
+msgid "Create a new action"
+msgstr "Crear una acción nueva"
+
+msgid "1. In your module, declare the route in my_module.routing.yml. The option _subadmin_toolbar_button lists it under \"Available action\"."
+msgstr "1. En tu módulo, declara la ruta en my_module.routing.yml. La opción _subadmin_toolbar_button la muestra en «Acción disponible»."
+
+msgid "2. Write src/Controller/RebuildIndexController.php."
+msgstr "2. Escribe src/Controller/RebuildIndexController.php."
+
+msgid "3. Rebuild the caches, then add the button as explained above."
+msgstr "3. Reconstruye las cachés y añade el botón como se explica arriba."
+
+msgid "Safety and parameters"
+msgstr "Seguridad y parámetros"
+
+msgid "A route that changes something needs POST, a permission and _csrf_token. The toolbar adds the token."
+msgstr "Una ruta que cambia algo necesita POST, un permiso y _csrf_token. La barra añade el token."
+
+msgid "Parameters are written as a query string, such as node=5&type=blog. A name that matches a placeholder of the route path fills it; the others are added to the URL."
+msgstr "Los parámetros se escriben como una cadena de consulta, por ejemplo node=5&type=blog. Un nombre que coincide con un marcador de la ruta lo rellena; los demás se añaden a la URL."
+
+msgid "Parameter values are fixed: there is no value for \"the current page\"."
+msgstr "Los valores de los parámetros son fijos: no hay un valor para «la página actual»."
+
+msgid "Help"
+msgstr "Ayuda"
+
+msgid "Subadmin Toolbar: Help"
+msgstr "Subadmin Toolbar: Ayuda"
+
+msgid "<a href=\":url\">How to use the items and create buttons</a>."
+msgstr "<a href=\":url\">Cómo usar los elementos y crear botones</a>."
+
+msgid "Go to after the action"
+msgstr "Ir a, después de la acción"
+
+msgid "Optional. A path of this site, starting with \"/\". Empty: the action decides, usually the current page."
+msgstr "Opcional. Una ruta de este sitio que empiece por «/». Vacío: decide la acción, normalmente la página actual."
+
+msgid "Optional. A path of this site. Empty: the action decides, usually the current page."
+msgstr "Opcional. Una ruta de este sitio. Vacío: decide la acción, normalmente la página actual."
+
+msgid "The destination of the button %title must be a path of this site, starting with \"/\"."
+msgstr "El destino del botón %title debe ser una ruta de este sitio que empiece por «/»."
+
+msgid "To choose where the visitor goes afterwards, fill in \"Go to after the action\"."
+msgstr "Para elegir a dónde va la persona después, rellena «Ir a, después de la acción»."

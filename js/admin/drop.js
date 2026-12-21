@@ -87,7 +87,7 @@
       else if (key === 'ArrowDown' && nextSibling) {
         nextSibling.after(li);
       }
-      else if (key === 'ArrowRight' && prevSibling && !S.isSeparator(prevSibling.nodeData)) {
+      else if (key === 'ArrowRight' && prevSibling && !S.isLeaf(prevSibling.nodeData)) {
         // Become the last child of the previous sibling.
         let sub = S.sublistOf(prevSibling);
         if (!sub) {
