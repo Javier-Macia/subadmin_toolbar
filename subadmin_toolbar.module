@@ -16,6 +16,8 @@ function subadmin_toolbar_help(string $route_name, RouteMatchInterface $route_ma
     return '<p>' . t('Provides a horizontal toolbar for secondary roles. Configure its links, widgets and appearance under <a href=":url">Configuration &gt; User interface &gt; Subadmin Toolbar</a>, then grant the %permission permission to the roles that should see it.', [
       ':url' => Url::fromRoute('subadmin_toolbar.settings')->toString(),
       '%permission' => t('Access the Subadmin Toolbar'),
+    ]) . '</p><p>' . t('<a href=":url">How to use the items and create buttons</a>.', [
+      ':url' => Url::fromRoute('subadmin_toolbar.help')->toString(),
     ]) . '</p>';
   }
   return NULL;
