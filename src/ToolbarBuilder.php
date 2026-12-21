@@ -175,28 +175,45 @@ class ToolbarBuilder {
   /**
    * Drops the separators that do not sit between two links of their level.
    *
-   * That covers leading, trailing and consecutive separators, also those that
-   * only became so after other items were filtered out.
+   * That covers trailing and consecutive separators, also those that only
+   * became so after other items were filtered out. A separator with a title
+   * may also open a submenu: it is the heading of the first group. Nothing is
+   * kept in a list that has no link at all.
+   *
+   * @param array $tree
+   *   The items of one level.
+   * @param bool $nested
+   *   Whether the level is a submenu. The top level never starts with a
+   *   separator: in the top bar its title is not shown, and the sidebar and
+   *   the "More" menu trim the first one of the list again in the browser.
    */
-  protected function pruneSeparators(array $tree): array {
+  protected function pruneSeparators(array $tree, bool $nested = FALSE): array {
     $pruned = [];
     $pending = NULL;
+    $has_link = FALSE;
     foreach ($tree as $id => $item) {
       if ($item['type'] === 'separator') {
-        // Only the first separator after a link can be kept.
-        if ($pruned && $pending === NULL) {
+        if ($pending !== NULL) {
+          // Only the first separator after a link can be kept.
+          continue;
+        }
+        if ($has_link) {
           $pending = [$id, $item];
+        }
+        elseif ($nested && !$pruned && $item['title'] !== '') {
+          $pruned[$id] = $item;
         }
         continue;
       }
-      $item['below'] = $this->pruneSeparators($item['below']);
+      $item['below'] = $this->pruneSeparators($item['below'], TRUE);
       if ($pending !== NULL) {
         $pruned[$pending[0]] = $pending[1];
         $pending = NULL;
       }
       $pruned[$id] = $item;
+      $has_link = TRUE;
     }
-    return $pruned;
+    return $has_link ? $pruned : [];
   }
 
   /**
