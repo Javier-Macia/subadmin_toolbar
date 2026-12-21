@@ -1,5 +1,5 @@
 toolbar:
-  version: 2.3.0
+  version: 2.3.1
   css:
     theme:
       css/toolbar/variables.css: {}
@@ -22,7 +22,6 @@ toolbar:
       css/toolbar/rail-3.css: {}
       css/toolbar/separators.css: {}
       css/toolbar/link-descriptions-1.css: {}
-      css/toolbar/link-descriptions-2.css: {}
       css/toolbar/button-items.css: {}
       css/toolbar/accessibility.css: {}
   js:
