@@ -37,7 +37,7 @@
   {% endif %}
 {% endmacro %}
 
-{% macro render_menu_items(items, is_root, indicator, with_title) %}
+{% macro render_menu_items(items, is_root, indicator) %}
   {% import _self as macros %}
   {% for link in items %}
     {% if link.type|default('link') == 'separator' %}
@@ -49,8 +49,6 @@
       </li>
     {% elseif link.type|default('link') == 'button' %}
       {# A button leads to a route of the site. A POST button is a hidden form plus a submit button tied to it by the form attribute, so the button stays a direct child of the item. #}
-      {% set tip = link.description|default(with_title and is_root ? link.title|striptags : '') %}
-      {% set is_bubble = tip and not (is_root and with_title) %}
       {% set form_id = 'subadmin-toolbar-form-' ~ link.dom_id %}
       {% set button_classes = (is_root ? 'subadmin-toolbar-link' : 'subadmin-toolbar-sublink') ~ ' subadmin-toolbar-button is-' ~ link.variant %}
       {# The icon carries the mark that tells a button from a link, so it is never empty. #}
@@ -61,19 +59,16 @@
       <li class="{{ is_root ? 'subadmin-toolbar-item' : 'subadmin-toolbar-subitem' }} is-button">
         {% if link.method == 'post' %}
           <form id="{{ form_id }}" class="subadmin-toolbar-button-form" method="post" action="{{ link.url }}" hidden></form>
-          <button type="submit" form="{{ form_id }}" class="{{ button_classes }}"{% if link.confirm %} data-confirm="{{ link.confirm }}"{% endif %}{% if is_bubble %} data-tooltip="{{ tip }}" aria-description="{{ tip }}"{% elseif tip %} title="{{ tip }}"{% endif %}>{{ button_inner }}</button>
+          <button type="submit" form="{{ form_id }}" class="{{ button_classes }}"{% if link.confirm %} data-confirm="{{ link.confirm }}"{% endif %}{% if link.description %} data-tooltip="{{ link.description }}" aria-description="{{ link.description }}"{% endif %}>{{ button_inner }}</button>
         {% else %}
-          <a href="{{ link.url }}" class="{{ button_classes }}"{% if link.confirm %} data-confirm="{{ link.confirm }}"{% endif %}{% if is_bubble %} data-tooltip="{{ tip }}" aria-description="{{ tip }}"{% elseif tip %} title="{{ tip }}"{% endif %}>{{ button_inner }}</a>
+          <a href="{{ link.url }}" class="{{ button_classes }}"{% if link.confirm %} data-confirm="{{ link.confirm }}"{% endif %}{% if link.description %} data-tooltip="{{ link.description }}" aria-description="{{ link.description }}"{% endif %}>{{ button_inner }}</a>
         {% endif %}
       </li>
     {% else %}
     {# A parent without a URL (stored as "#") is only a wrapper: it opens its submenu and goes nowhere. #}
     {% set is_linked = link.url and link.url != '#' %}
     <li class="{{ is_root ? 'subadmin-toolbar-item' : 'subadmin-toolbar-subitem' }}{{ link.below ? ' has-submenu ' ~ (is_linked ? 'is-linked' : 'is-wrapper') }}">
-      {# The description is shown as a CSS bubble; only a collapsed sidebar falls back to the native title. #}
-      {% set tip = link.description|default(with_title and is_root ? link.title|striptags : '') %}
-      {% set is_bubble = tip and not (is_root and with_title) %}
-      <a href="{{ link.url }}"{% if is_bubble %} data-tooltip="{{ tip }}" aria-description="{{ tip }}"{% elseif tip %} title="{{ tip }}"{% endif %} class="{{ is_root ? 'subadmin-toolbar-link' : 'subadmin-toolbar-sublink' }}">
+      <a href="{{ link.url }}"{% if link.description %} data-tooltip="{{ link.description }}" aria-description="{{ link.description }}"{% endif %} class="{{ is_root ? 'subadmin-toolbar-link' : 'subadmin-toolbar-sublink' }}">
         {{ macros.render_icon(link) }}
         <span class="subadmin-toolbar-text">{{ link.title }}</span>
         {% if link.below and not is_linked %}
@@ -91,7 +86,7 @@
       {% endif %}
       {% if link.below %}
         <ul class="subadmin-toolbar-submenu">
-          {{ macros.render_menu_items(link.below, false, indicator, with_title) }}
+          {{ macros.render_menu_items(link.below, false, indicator) }}
         </ul>
       {% endif %}
     </li>
@@ -131,7 +126,7 @@
       <div id="subadmin-toolbar-collapse" class="subadmin-toolbar-collapse">
         {% if links %}
           <ul id="subadmin-toolbar-menu" class="subadmin-toolbar-menu">
-            {{ macros.render_menu_items(links, true, appearance.indicator|default('caret'), has_collapse_toggle and appearance.sidebar_start_collapsed) }}
+            {{ macros.render_menu_items(links, true, appearance.indicator|default('caret')) }}
           </ul>
         {% endif %}
 
