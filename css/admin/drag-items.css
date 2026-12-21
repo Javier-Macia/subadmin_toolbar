@@ -74,7 +74,11 @@
   flex-shrink: 0;
 }
 
+/* Collapsed rather than display:none, so they take no room but stay focusable. */
 .subadmin-item-actions .subadmin-icon-btn {
+  width: 0;
+  padding-inline: 0;
+  overflow: hidden;
   opacity: 0;
   transition: opacity 0.12s ease;
 }
@@ -82,12 +86,22 @@
 .subadmin-drag-item-header:hover .subadmin-icon-btn,
 .subadmin-drag-item-header:focus-within .subadmin-icon-btn,
 .subadmin-drag-item.is-active > .subadmin-drag-item-header .subadmin-icon-btn {
+  width: auto;
+  padding-inline: 0.3rem;
   opacity: 1;
 }
 
 @media (hover: none) {
   .subadmin-item-actions .subadmin-icon-btn {
+    width: auto;
+    padding-inline: 0.3rem;
     opacity: 1;
+  }
+
+  /* With every action always shown, long titles wrap instead of being cut. */
+  .subadmin-item-title-text {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 

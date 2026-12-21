@@ -83,6 +83,7 @@
       const label = title || (separator ? Drupal.t('Separator') : Drupal.t('Untitled'));
       const text = S.headerOf(li).querySelector('.subadmin-item-title-text');
       text.textContent = label;
+      text.title = label;
       text.classList.toggle('is-untitled', !title);
       S.headerOf(li).querySelector('.subadmin-drag-handle').setAttribute(
         'aria-label',
