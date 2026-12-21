@@ -48,13 +48,13 @@
       '<p class="subadmin-field-help">' + Drupal.t('Routes of any module that declare the option @option.', { '@option': '_subadmin_toolbar_button' }) + '</p></div>' : '';
     return picker + '<div class="subadmin-form-group">' +
       '<label>' + Drupal.t('Route name') +
-      '<input type="text" class="subadmin-editor-route" value="' + S.esc(route) + '" placeholder="my_module.my_action"></label>' +
+      '<input type="text" class="subadmin-editor-route" autocomplete="off" spellcheck="false" value="' + S.esc(route) + '" placeholder="my_module.my_action"></label>' +
       '<p class="subadmin-field-help">' + Drupal.t('A route of this site. The route decides who may use it.') + '</p></div>' +
       '<div class="subadmin-form-group"><label>' + Drupal.t('Parameters') +
-      '<input type="text" class="subadmin-editor-params" value="' + S.esc(field('input[name$="[params]"]')) + '" placeholder="node=5&amp;type=blog"></label>' +
+      '<input type="text" class="subadmin-editor-params" autocomplete="off" spellcheck="false" value="' + S.esc(field('input[name$="[params]"]')) + '" placeholder="node=5&amp;type=blog"></label>' +
       '<p class="subadmin-field-help">' + Drupal.t('Optional. Names that match a placeholder of the route path fill it; the others are added to the URL.') + '</p></div>' +
       '<div class="subadmin-form-group"><label>' + Drupal.t('Go to after the action') +
-      '<input type="text" class="subadmin-editor-destination" value="' + S.esc(field('input[name$="[destination]"]')) + '" placeholder="/admin/content"></label>' +
+      '<input type="text" class="subadmin-editor-destination" autocomplete="off" spellcheck="false" value="' + S.esc(field('input[name$="[destination]"]')) + '" placeholder="/admin/content"></label>' +
       '<p class="subadmin-field-help">' + Drupal.t('Optional. A path of this site. Empty: the action decides, usually the current page.') + '</p></div>' +
       '<div class="subadmin-form-group"><label>' + Drupal.t('Request method') +
       '<select class="subadmin-editor-method">' + optionsHTML([['post', Drupal.t('POST (for actions that change something)')], ['get', Drupal.t('GET (opens the page)')]], method) + '</select></label></div>' +

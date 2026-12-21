@@ -103,7 +103,7 @@ CODE),
    * A block of example code, shown as written.
    */
   protected function code(string $code): array {
-    return ['#prefix' => '<pre><code>', '#plain_text' => $code, '#suffix' => '</code></pre>'];
+    return ['#prefix' => '<pre><code translate="no">', '#plain_text' => $code, '#suffix' => '</code></pre>'];
   }
 
 }
