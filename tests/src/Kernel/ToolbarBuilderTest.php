@@ -304,8 +304,8 @@ class ToolbarBuilderTest extends KernelTestBase {
     $this->assertGreaterThan(strpos($html, 'id="subadmin-toolbar-collapse"'), strpos($html, 'subadmin-toolbar-collapse-toggle'));
     $this->assertStringContainsString('class="subadmin-toolbar-collapse-toggle" aria-expanded="false"', $html);
     $this->assertStringContainsString('data-label-expand="Expand menu">Expand menu</span>', $html);
-    $this->assertStringContainsString('title="Alpha"', $html);
-    $this->assertStringContainsString('title="Beta"', $html);
+    // The rail names come from the JS bubble, not from a native title.
+    $this->assertStringNotContainsString(' title=', $html);
 
     $this->config('subadmin_toolbar.general')->set('appearance', [
       'position' => 'left',
